@@ -1,0 +1,140 @@
+<div class="form-row" >
+  <div class="col-lg-4 offset-md-4">
+    <label for="employee_first_name">First Name <span class="required"></span></label>
+    <%=f.text_field :first_name ,hide_label: true%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type=hidden name="task_id" value=<%=params[:task_id]%>>
+<input type=hidden name="data_show" value=<%=params[:data_show]%>>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <label for="employee_last_name">Last Name <span class="required"></span></label>
+    <%=f.text_field :last_name , hide_label: true%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <label for="employee_ssn">SSN (Maximum 9 Characters) <span class="required"></span></label>
+    <%=f.text_field :ssn,	hide_label: true %>
+    <div class="invalid-feedback">Please provide a time.</div>
+      <div class="valid-feedback">Looks good!</div>
+    </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.select :gender,options_for_select(["Male","Female"], @employee[:gender]), { :include_blank => '-- Select One --' }%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row d-none" >
+  <div class="col-lg-4 offset-md-4" >
+		<input type="text" class='datepicker' >
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <label for="employee_date_of_birth">Date of Birth <span class="required"></span></label>
+    <%=f.date_field :date_of_birth , hide_label: true%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <label for="employee_original_date_of_hire">Original Date of Hire <span class="required"></span></label>
+    <%=f.date_field :original_date_of_hire ,hide_label: true%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.date_field :date_of_termination , {:label=> 'Date of Termination'}%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.date_field :date_of_retire ,	{:label=> 'Date of Retire'}%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <label for="employee_compensation">Compensation <span class="required"></span></label>
+    <%=f.text_field :compensation,hide_label: true%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+      <label for="employee_hours">Hours <span class="required"></span></label>
+    <%=f.number_field :hours,hide_label:true, min:'0'%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.text_field :pre_tax_salary_deferal,:label=> 'Pre-Tax Salary Deferral', data: {autonumeric: {aSign: '$ '}}, placeholder: "$" %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.text_field :roth_salary_deferal, :label=> 'Roth Salary Deferral', data: {autonumeric: {aSign: '$ '}}, placeholder: "$" %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.text_field :employee_match, :label=> 'Employer Match', data: {autonumeric: {aSign: '$ '}}, placeholder: "$"%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.text_field :company_division,  {:label=> 'Company Division'}%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 offset-md-4">
+    <%=f.check_box :union_employee,  {:label=> 'Union Employee'} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row mt-1">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :active  %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="actions col-lg-12 mb-3">
+  <div class="row">
+    <div class="my-2 offset-md-5 ">
+      <%= f.submit value: "Save", class: "btn btn-primary"%>
+    </div>
+    <div class="right-move my-2 ml-2">
+      <%= link_to 'Cancel', params[:data_show].present? ? employee_path(@employee, task_id: params[:task_id]): data_show_task_path(params[:task_id]), class: "btn btn-secondary " %>
+    </div>
+  </div>
+</div>

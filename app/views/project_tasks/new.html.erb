@@ -1,0 +1,52 @@
+<div class="pl-4 pr-4 ">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <% if params[:project_show_reference].present? %>
+            <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=clients_path%>>Clients</a></li>
+            <% project_task_group = ProjectTaskGroup.find(params[:task_group])%>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=client_path(id: project_task_group.project_template.projects.first.plan.client)%>><%= project_task_group.project_template.projects.first.plan.client.name %></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=plan_path(id: project_task_group.project_template&.projects&.first&.plan)%>><%= project_task_group.project_template.projects.first.plan.legal_plan_name %></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' title='<%=project_task_group.project_template.projects.first.name%>' href=<%=project_path(id: project_task_group.project_template&.projects&.first,plans: project_task_group.project_template.projects.first.plan.id)%>><%= truncate(project_task_group.project_template.projects.first.name, length: 30) %></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=show_template_task_project_path(project_task_group, project_task_group: project_task_group)%>><%= project_task_group.name %></a></li>
+            <li class="breadcrumb-item text-capitalize active"><p class='client-font-size pl-4'>add Task Group</p></li>
+          <% else %>
+            <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a class='breadcrumb-text-padding' href=<%=project_templates_path%>>Templates</a></li>
+            <% if params[:template].present? %>
+              <li class="breadcrumb-item active" aria-current="page"><a class='breadcrumb-text-padding' href=<%=project_template_path(params[:template])%>><%=@project_templates.find(params[:template])&.name%></a></li>
+            <% elsif @project_task_group.present? %>
+              <li class="breadcrumb-item active" aria-current="page"><a class='breadcrumb-text-padding' href=<%=project_template_path(@project_task_group.project_template)%>><%= @project_task_group.project_template.name%></a></li>
+            <% end %>
+            <li class="breadcrumb-item active" aria-current="page"><a class='breadcrumb-text-padding' href=<%=show_template_task_project_path(@project_task_groups.find(params[:task_group]))%>><%= @project_task_groups.find(params[:task_group]).name%></a></li>
+            <li class="breadcrumb-item text-capitalize active"><p class='client-font-size pl-4'>add Task Group</p></li>
+          <% end %>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+  <div class="pl-4 pr-4">
+    <div class="card card-">
+      <div class="row no-gutters">
+        <div class="col-lg-12 card-form__body card-body">
+          <%= bootstrap_form_for(@project_task, local:true) do |f| %>
+            <% if @project_task.errors.any? %>
+              <div id="error_explanation">
+                <h2 class="ml-3"><%= pluralize(@project_task.errors.count, "error") %> prohibited this project from being saved:</h2>
+                <ul>
+                  <% @project_task.errors.full_messages.each do |message| %>
+                    <li class="ml-1"><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+            <%=render 'form', f: f %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

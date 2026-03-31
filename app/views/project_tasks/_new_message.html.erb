@@ -1,0 +1,21 @@
+<div class="modal fade" style='min-width: 500px !important;' id="MessageFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog formModalWidth modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #2b6761;">
+        <h5 class="modal-title text-white" id="exampleModalLongTitle">New Message</h5>
+        <select class="form-control col-3" id="select_employees_for_messaging">
+          <option>1st option</option>
+        </select>
+        <span>
+          <button type="button" disabled class="new-message-submit btn btn-primary">Save</button>
+          <button type="button" class="btn btn-danger" data-dismiss="modal" id="close_employee_message">Close</button>
+        </span>
+      </div>
+      <div class="modal-body">
+        <form action="POST">
+          <trix-editor input="question_bank_explanation"  class="trix-new-message-input" id="myexplanation" style="min-height: 350px; background-color: white; overflow-x: auto;"></trix-editor>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

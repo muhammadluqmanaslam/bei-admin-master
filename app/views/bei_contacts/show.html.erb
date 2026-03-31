@@ -1,0 +1,70 @@
+<div class='pl-4 pr-4 ' id='show-view'>
+  <div class='page__heading d-flex align-items-center'>
+    <div class='flex'>
+      <nav aria-label='breadcrumb'>
+          <ol class='breadcrumb mb-0'>
+            <li class='breadcrumb-item'><a href=<%=master_template_path%>><svg xmlns='http://www.w3.org/2000/svg' class='home-svg-icon' viewBox='0 0 24 24' fill='#666' width='20px' height='20px'><path d='M0 0h24v24H0z' fill='none'/><path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/></svg></a></li>
+            <li class='breadcrumb-item active' aria-current='page'><a class='breadcrumb-text-padding' href=<%=bei_contacts_path%>>Contacts</a></li>
+            <li class='breadcrumb-item active' aria-current='page'><p class='client-font-size pl-4'><%= @bei_contact.first_name %></p>
+              <%if params[:contact].present?%>
+                <a href=<%=edit_bei_contact_path(@bei_contact, contact: @bei_contact.client_id, show_contact: true)%>>
+              <%else%>
+                <a href=<%=edit_bei_contact_path(@bei_contact, show_contact: true)%>>
+              <%end%>
+              <svg xmlns='http://www.w3.org/2000/svg' class='edit-svg-icon tableicons ml-4' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a></li>
+          </ol>
+        </nav>
+    </div>
+  </div>
+</div>
+
+<div class='pl-4 pr-4'>
+  <div class= 'row '>
+    <div class='col-lg-5'>
+      <div class='card card-form__body'>
+        <div class = 'table-responsive'>
+          <table class='table mb-0 thead-border-top-0 mt-1  table-hover table-bordered'>
+            <tbody>
+              <tr>
+                <td><strong>Prefix</strong></td>
+                <td><%=find_prefix( @bei_contact.prefix) %></td>
+              </tr>
+              <tr>
+                <td><strong>Middle Initial</strong></td>
+                <td><%=@bei_contact.middle_initial %></td>
+              </tr>
+              <tr>
+                <td><strong>Last Name</strong></td>
+                <td><%= @bei_contact.last_name  %></td>
+              </tr>
+              <tr>
+                <td><strong>Suffix <strong> </td>
+                <td> <%=find_suffix(@bei_contact.suffix)%> </td>
+              </tr>
+              <tr>
+                <td><strong> Salutation </strong></td>
+                <td> <%=@bei_contact.salutation %></td>
+              </tr>
+              <tr>
+                <td><strong>Client</strong></td>
+                <td><%=@bei_contact.client&.name %></td>
+              </tr>
+              <tr>
+                <td><strong>Email</strong></td>
+                <td><%= @bei_contact.email  %></td>
+              </tr>
+              <tr>
+                <td><strong>Profession <strong> </td>
+                <td> <%=find_profession(@bei_contact.profession)%> </td>
+              </tr>
+              <tr>
+                <td><strong> Communication List </strong></td>
+                <td> <%=@bei_contact.communication_list %></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

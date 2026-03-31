@@ -1,0 +1,22 @@
+<%plans.each_with_index do |plan, index|%>
+  <div class="row mt-3" >
+    <div class="col-lg-9" >
+      <%=f.label 'question' + (index+1).to_s, "#{index+1}"+ ". #{plan}",class: "text-transform: none" %>
+    </div>
+    <div class="col-lg-3 error_div">
+      <%if index<=8%>
+        <input type=hidden name='questionaire_answer[id][]' value= <%=get_id(index)%> />
+        <span class="required"></span><%=select_tag "questionaire_answer[answer][][#{index}]",options_for_select(["Yes","No"],get_value(index)), prompt: 'Select One', class: "form-control" %>
+      <%elsif index>=9 && index<=10 %>
+        <input type=hidden name='questionaire_answer[id][]' value= <%=get_id(index)%> />
+        <span class="required"></span><%=select_tag "questionaire_answer[answer][][#{index}]",options_for_select(["Yes","No","Decison Not yet made"],get_value(index)) , prompt: 'Select One' , class: "form-control"%>   
+			<%else%>
+        <input type=hidden name='questionaire_answer[id][]' value= <%=get_id(index)%> />
+				<span class="required"> </span><%=date_field_tag "questionaire_answer[answer][][#{index}]",get_value(index) , class: :date_picker, class: "date-class pl-3" ,class: "form-control"%>
+      <%end%>
+      <div class="invalid-feedback">Please provide a time.</div>
+      <div class="valid-feedback">Looks good!</div>
+    </div>
+  </div>
+<%end%>
+<input type=hidden name="task_id" value=<%=params[:task_id]%>>

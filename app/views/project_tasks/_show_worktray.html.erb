@@ -1,0 +1,20 @@
+<tbody id="workqueue">
+  <% @projects.each do |project|%>
+    <% project.project_template.project_task_groups.each do |project_task_group|%>
+      <% project_task_group&.project_tasks.each do |project_task|%>
+        <tr>
+          <td><%= project.plan.legal_plan_name%></td>
+          <td><%= project.name%></td>
+          <td><%= project_task.name %></td>
+          <td><%= project_task.status%></td>
+          <td><%= project.end_date&.strftime('%D')%></td>
+          <td class="show-modal cursor-pointer"
+            data-id="<%= project_task&.id%>" data-value="<%= project_task&.value %>"
+            data-confirmation="<%= find_confirmation_type(project_task&.confirmation_type) %>">
+            <%= project_task.completed_on&.strftime('%D')%>
+          </td>
+        </tr>
+      <% end %>
+    <% end %>
+  <% end  %>
+</tbody>

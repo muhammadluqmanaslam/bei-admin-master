@@ -1,0 +1,215 @@
+<div class='pl-4 pr-4 ' id='show-view'>
+  <div class='page__heading d-flex align-items-center pb-0'>
+    <div class='flex'>
+      <nav aria-label='breadcrumb'>
+        <ol class='breadcrumb mb-0'>
+          <li class='breadcrumb-item'><a href=<%=master_template_path%>><svg xmlns='http://www.w3.org/2000/svg' class='home-svg-icon' viewBox='0 0 24 24' fill='#666' width='20px' height='20px'><path d='M0 0h24v24H0z' fill='none'/><path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/></svg></a></li>
+          <li class='breadcrumb-item' aria-current='page'><a class='breadcrumb-text-padding' href=<%=clients_path%>>Clients</a></li>
+          <li class='breadcrumb-item active'><p class='client-font-size pl-4'><%= @client.name %></p><a href=<%=edit_client_path(@client, clients: @client.id) %>><svg xmlns='http://www.w3.org/2000/svg' class='edit-svg-icon tableicons ml-4' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class='pl-4 pr-4'>
+  <div class= 'row '>
+    <div class='col-lg-5'>
+      <div class='card card-form__body'>
+        <div class = 'table-responsive'>
+          <table class='table mb-0 thead-border-top-0 mt-1  table-hover table-bordered'>
+            <tbody>
+              <tr>
+                <td><strong>Status</strong></td>
+                <td><%= find_status(@client.status) %></td>
+              </tr>
+              <tr>
+                <td><strong>Category <strong> </td>
+                <td> <%=find_category(@client.category)%> </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%# Collapsable details %>
+<div class='pl-4 pr-4'>
+  <div class= 'row '>
+    <div class='col-lg-5'>
+      <div class='card card-form__body'>
+        <div class = 'table-responsive'>
+          <table class='table mb-0 thead-border-top-0 mt-1  table-col-lg-2 pl-4-lg-2 pl-4r table-bordered'>
+            <i class='fa fa-caret-right collapse-client-detail-button cursor-pointer pl-2'><span class='pl-2 mt-1'>Client Details</span></i>
+            <tbody class='collapse-client-detail d-none'>
+              <tr>
+                <td><strong>Email</strong></td>
+                <td><%= @client.email %></td>
+              </tr>
+              <!--tr>
+                <td><strong>Website URL</strong></td>
+                <td><%= @client.website_url %></td>
+              </tr-->
+              <tr>
+                <td><strong> Search Text </strong></td>
+                <td> <%=@client.search_text %></td>
+              </tr>
+              <tr>
+                <td><strong>Company Name</strong></td>
+                <td><%= %></td>
+              </tr>
+              <tr>
+                <td><strong>EIN</strong></td>
+                <td><%=  %></td>
+              </tr>
+              <tr>
+                <td><strong> Fiscal Year End </strong></td>
+                <td> <%= %></td>
+              </tr>
+               <tr>
+                <td><strong><u>Addresses</u></strong></td>
+                <td><%= %></td>
+              </tr>
+              <tr>
+                <td><strong class='ml-4'>Mailing Address</strong></td>
+                <td><%=  %></td>
+              </tr>
+              <tr>
+                <td><strong class= 'ml-4'>Billing Address </strong></td>
+                <td> <%= %></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%# Plans of Client %>
+
+<div class='pl-4 pr-4'>
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-2 pl-4'><h4 class='text-muted pt-2'>Plans</h4></div>
+      <div class='col-lg-2 offset-lg-8'>
+        <%=link_to 'Add New Plan', new_plan_path(client: @client.id), class:'align-buttons-width btn btn-primary m-1 float-right mr-2'  %>
+      </div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr>
+            <th>Legal Plan Name</th>
+            <th>Plan Type</th>
+            <th>Effective Date of Service</th>
+            <th>Plan End</th>
+            <th>Admin Type</th>
+            <th>IRS Plan Number</th>
+            <th>Software Plan ID</th>
+            <th>Trust ID</th>
+            <th>Investment Provider</th>
+            <th>Plan Status</th>
+            <th class='actions-alignment-width'>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @plans.each do |plan| %>
+            <tr>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= plan_path(plan) %>><%= plan.legal_plan_name %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= plan_path(plan) %>><%= find_plan_type(plan.plan_type) %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= plan_path(plan) %>><%= plan.effective_date_of_service %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= plan_path(plan) %>><%= plan.plan_end %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= plan_path(plan) %>><%= find_admin_type(plan.admin_type) %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= plan_path(plan) %>><%= plan.irs_plan_number %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= plan_path(plan) %>><%= plan.software_plan_id %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= plan_path(plan) %>><%= plan.trust_id %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= plan_path(plan) %>><%= plan.investment_provider %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= plan_path(plan) %>><%= find_plan_status(plan.plan_status) %></td>
+              <td>
+                <a href=<%=edit_plan_path(plan,client: params[:id])%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=plan_path(plan,client: params[:id])%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  <div class='pl-4 pr-4'  >
+    <div class='card card-form__body'>
+      <div class= 'row'>
+        <div class='col-lg-2 pl-4'><h4 class='text-muted pt-2'>Contacts</h4></div>
+        <div class='col-lg-2 offset-lg-8'>
+          <%=link_to 'Add New Contact', new_bei_contact_path(contact: @client.id), class:'align-buttons-width btn btn-primary m-1 float-right mr-2'  %>
+        </div>
+      </div>
+      <div class='table-responsive pl-2 pr-2'>
+        <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+          <thead class='table-info'>
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Client</th>
+              <th>Main Contact</th>
+              <th class="actions-alignment-width">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @bei_contacts.each do |bei_contact| %>
+              <tr>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= bei_contact_path(bei_contact,contact: @client.id) %>><%= bei_contact.first_name %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= bei_contact_path(bei_contact,contact: @client.id) %>><%= bei_contact.last_name %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= bei_contact_path(bei_contact,contact: @client.id) %>><%= bei_contact.email %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= bei_contact_path(bei_contact,contact: @client.id) %>><%= find_client(bei_contact.client.id) %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= bei_contact_path(bei_contact,contact: @client.id) %>><%= bei_contact.main_contact? ? 'Main Contact' : '' %></td>
+                <td>
+                  <a href=<%=edit_bei_contact_path(bei_contact,contact: @client.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                  <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=bei_contact_path(bei_contact,contact: @client.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+                </td>
+              </tr>
+            <%end%>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class='pl-4 pr-4'  >
+    <div class='card card-form__body'>
+      <div class= 'row'>
+        <div class='col-lg-4 pl-4'><h4 class='text-muted pt-2'>Client Data Collection</h4></div>
+      </div>
+      <div class='table-responsive pl-2 pr-2'>
+        <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+          <thead class='table-info'>
+            <tr>
+              <th>Tasks</th>
+              <th>Creation Date</th>
+              <th>Last Updated</th>
+              <th>Is Submitted</th>
+              <th class="actions-alignment-width">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @tasks.each do |task| %>
+              <tr>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= data_show_task_path(task) %>><%= task.task_name %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= data_show_task_path(task) %>><%= task.created_at.strftime("%m/%d/%y %I:%M %p") %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= data_show_task_path(task) %>><%= task.updated_at.strftime("%m/%d/%y %I:%M %p") %></td>
+                <td class='redirect_to_show cursor-pointer' data-url=<%= data_show_task_path(task) %>><%= task.is_submitted ? "True" : "False"%></td>
+                <td>
+                  <a href=<%=edit_task_path(task, client_id: @client.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                  <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=task_path(task, client_id: @client.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+                </td>
+              </tr>
+            <%end%>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

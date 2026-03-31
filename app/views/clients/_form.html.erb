@@ -1,0 +1,52 @@
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :name %>
+  </div>
+</div>
+<input type=hidden value=<%=params[:clients]%> name='clients'>
+<!--div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :website_url %>
+  </div>
+</div-->
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.email_field :email %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :status, options_for_select(@statuses.collect { |u| [u.name, u.id]}, @client[:status]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :category, options_for_select(@categories.collect { |u| [u.name, u.id]}, @client[:category]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :search_text%>
+  </div>
+</div>
+<div class='actions col-lg-12'>
+  <div class='row ml-4'>
+    <div class='col-lg-5 left-move  my-2'></div>
+    <div class='left-move my-2 ml-2'>
+      <%= f.submit value: 'Save', class: 'btn btn-primary'%>
+    </div>
+    <div class='right-move my-2 ml-2'>
+    <%if params[:clients].present?%>
+      <%= link_to 'Cancel', client_path(params[:clients]), class: 'btn btn-secondary' %>
+    <%else%>
+      <%= link_to 'Cancel', clients_path, class: 'btn btn-secondary' %>
+    <%end%>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :name %>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_area :description %>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.check_box :use_html, label: 'Use HTML' %>
+  </div>
+</div>
+
+<div class='row mt-3'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :mailing_type, options_for_select(@mailing_types&.collect { |u| [u.name, u.id] }, @blast_email[:mailing_type] ), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :from_type, options_for_select(@from_types&.collect { |u| [u.name, u.id]}, @blast_email[:from_type]) %>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <span class='option_text_field'>
+      <%= f.text_field :option, label: '&nbsp;'.html_safe %>
+    </span>
+    <span class='option_dropdown_field d-none'>
+      <%= f.select :option, options_for_select(@assigned_to&.collect { |u| [u.name ,u.id]}, @blast_email[:option]), { include_blank: '-- Select One --', label: '&nbsp;'.html_safe}  %>
+    </span>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.check_box :include_all_plan_ccs, label: 'Include all plan CCS' %>
+  </div>
+</div>
+
+<div class='row mt-3'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :send_to_cc_option, label: 'Send to CC option'%>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :blast_email_category, options_for_select(@blast_email_categories&.collect { |u| [u.name, u.id]}, @blast_email[:profession]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.check_box :active %>
+  </div>
+</div>
+
+<div class='actions col-lg-12'>
+  <div class='row ml-4'>
+    <div class='col-lg-5 left-move  my-2'></div>
+    <div class='left-move my-2 ml-2'>
+      <%= f.submit value: 'Save', class: 'btn btn-primary'%>
+    </div>
+    <div class='right-move my-2 ml-2'>
+      <%= link_to 'Cancel', blast_emails_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+</div>

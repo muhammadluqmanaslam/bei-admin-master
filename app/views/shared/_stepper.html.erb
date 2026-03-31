@@ -1,0 +1,57 @@
+<div class="row bs-wizard justify-content-center text-center" style="border-bottom:0;">
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('general')  %>">
+		<div><%= link_to "General", generals_path,  class: "text-center  bs-wizard-stepnum",id: "general"  %> </div>
+		<a href="#" class="bs-wizard-dot mr-2"></a>
+
+	</div>
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('company') %>">
+		<!-- complete -->
+		<%= link_to "Company", new_company_path,  class: "text-center  bs-wizard-stepnum",id: "company"  %>
+	
+		<a href="#" class="bs-wizard-dot "></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%=  wizard_step_status('principal') %>">
+		<!-- complete -->
+		<%= link_to "Principals", principals_path,  class: "text-center  bs-wizard-stepnum",id: "principal"  %>
+			<a href="#" class="bs-wizard-dot"></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%=  wizard_step_status('family') %>">
+		<!-- complete -->
+		<%= link_to "Family", families_path,  class: "text-center  bs-wizard-stepnum",id: "family"  %>
+
+		<a href="#" class="bs-wizard-dot"></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('business') %>">
+		<!-- complete -->
+		<%= link_to "Businesses",businesses_path,  class: "text-center  bs-wizard-stepnum",id: "business"  %>
+		  
+		<a href="#" class="bs-wizard-dot"></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('contact') %>">
+		<!-- complete -->
+		<%= link_to "Contact", contacts_path,  class: "text-center  bs-wizard-stepnum" ,id: "contact" %>
+		  
+		<a href="#" class="bs-wizard-dot"></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('plan') %>">
+		<!-- complete -->
+		<div class="">
+			<%= link_to "Plan", plans_new_path,  class: "text-center  bs-wizard-stepnum" ,id: "plan" %>
+		</div>
+		  
+		<a href="#" class="bs-wizard-dot"></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('fifty_five_hundred') %>">
+		<div class="">
+			<%= link_to "5500", fifty_five_hundred_new_path,  class: "text-center  bs-wizard-stepnum",id: "5500"  %>
+		</div>
+		  
+		<a href="#" class="bs-wizard-dot"></a>
+	</div>
+	<div class="col-md-1 bs-wizard-step <%= wizard_step_status('employee')  %>">
+		<!-- complete -->
+		<%= link_to "Employees", employees_path,  class: "text-center  bs-wizard-stepnum",id: "employee"  %>
+		  
+		<a href="#" class="bs-wizard-dot"></a>
+	</div>
+</div>

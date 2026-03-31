@@ -1,0 +1,207 @@
+  <%@master_task_names_ordered = []
+  @master_task_groups.each do |master_task_group|
+    master_task_group.project_tasks.order(:sequence).each do |project_task|
+    next if ["Plan ID","Legal Plan Name", "Plan End", "Plan Type", "Period End"].include?(project_task.name)
+      @master_task_names_ordered << project_task.name
+  end
+end
+@custom_tasks.each do |project_task|
+  @master_task_names_ordered <<project_task.name
+end
+%>
+<a class="close-search-bar d-none"><i id="icon2" class="pl-2 fa fa-chevron-left"></i></a>
+<div class="search-bar-dashboard">
+  <%= form_tag master_template_path, method: 'get' do %>
+  <%= link_to "<svg xmlns='http://www.w3.org/2000/svg' fill='#008080' class='search-sync' height='24' viewBox='0 0 24 24' width='24'><path d='M0 0h24v24H0z' fill='none'/><path d='M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z'/></svg>".html_safe, master_template_path %>
+  <%= text_field_tag :plan, params[:plan], class: 'form-control', id: 'floatingInput', placeholder: 'Search' %>
+  <% end %>
+</div>
+<div id="frozenTable" class="row">
+  <div class="col-lg-2 px-0 frozen_table" style="border-right: 0px;">
+    <table id="frozen_table"
+      class="frozen_table2 frozen_table-1280 table table-bordered table-striped table-responsive">
+      <thead>
+        <tr>
+          <th class="table-border-width" colspan="<%=2%>" data-colspan="<%=2%>"
+            style="background-color: #c2c7c8; height: 1.79rem; width: 36% !important">
+          </th>
+        </tr>
+        <tr>
+          <%group_task_group_not_scrollable.each do |project_task|%>
+          <%if project_task.name == "Legal Plan Name"%>
+          <th class="table-border-width forscroll-frozen th-font-style width-plan-name column-height"
+            style="background-color: #c2c7c8;" title="<%=project_task.name%>">
+            <span class="for-freeze-span"><%=project_task.name%></span>
+            <a class="ml-2 search-bar-button cursor-pointer" title='Search'><svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 0 24 24" width="18px" fill="#008080"><path d="M0 0h24v24H0z" fill="none"/><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></a>
+          </th>
+          <%else%>
+          <th class="table-border-width forscroll-frozen th-font-style column-height" style="background-color: #c2c7c8;"
+            title="<%=project_task.name%> / Project ID">
+            <span class="for-freeze-span2"><%=project_task.name%> / Project ID</span>
+          </th>
+          <%end%>
+          <%end%>
+        </tr>
+      </thead>
+      <tbody>
+        <%@projects.each do |project|%>
+        <tr style="background-color: #fff">
+          <td class="pt-3-half td_font_size table-border-width" contenteditable="false">
+            <%=project.plan_id%>/<%= link_to project.id, project_path(project.id, plans: project.plan_id), class: 'link-text-color' %></td>
+          <td class="pt-3-half td_font_size table-border-width column-height2"
+            title="<%=project.plan&.legal_plan_name%>" contenteditable="false">
+            <span class="for-freeze-span3">
+              <%= link_to project.plan&.legal_plan_name, plan_path(project.plan_id), class: 'link-text-color' %>
+            </span>
+          </td>
+        </tr>
+        <%end%>
+        <%19.times.each do %>
+        <tr style="background-color: #fff;">
+          <td class="pt-3-half table-border-width" contenteditable="true">&nbsp;</td>
+          <td class="pt-3-half table-border-width" contenteditable="true">&nbsp;</td>
+        </tr>
+        <%end%>
+        <tr>
+          <td class="pt-3-half table-border-width for_sticky_bottom-1 td_font_size th-font-style text-center"
+            contenteditable="false"><span>Percentage</span></td>
+          <td class="pt-3-half table-border-width for_sticky_bottom-1 td_font_size th-font-style"
+            contenteditable="true"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col-lg-10 px-0" style="border-left:0px">
+    <table id="scrollable_table" class="table table-responsive" style="background-color: #fff;">
+      <thead>
+        <tr>
+          <%#=displaying here not scrollable tasks of group active%>
+          <th class="table-border-width th-font-style"
+            colspan="<%=@master_task_groups.detect{|t| t.name == "Group"}&.project_tasks&.count - 2%>"
+            data-colspan="<%=@master_task_groups.detect{|t| t.name == "Group"}&.project_tasks&.count - 2%>"
+            style="background-color: #bca094;" title="<%=@master_task_groups.detect{|t| t.name == "Group"}&.name%>">
+            <span>
+              <i class="fa fa-minus btn-collapse text-secondary cursor-pointer mr-1" value='-'></i>
+              <%=@master_task_groups.detect{|t| t.name =="Group"}&.name%>
+            </span>
+          </th>
+          <%@master_task_groups.reject{|t| t.name == "Group"}.each do |master_task_group|%>
+          <%styling = find_task_color(master_task_group.name) %>
+          <th class="table-border-width th-font-style project-task-group-text"
+            colspan="<%=find_total_active_tasks_scrollable(master_task_group)%>"
+            data-colspan="<%=find_total_active_tasks_scrollable(master_task_group)%>" style="<%=styling%> "
+            title="<%=master_task_group.name%>">
+            <span class="project-task-group-span">
+              <i class="fa fa-minus btn-collapse text-secondary cursor-pointer mr-1" value='-'></i>
+              <%=master_task_group.name%>
+            </span>
+          </th>
+          <%end%>
+          <%if @custom_tasks.present?%>
+            <th class="table-border-width th-font-style project-task-group-text"
+              colspan="<%=@custom_tasks.count%>"
+              data-colspan="<%=@custom_tasks.count%>" style="<%=find_task_color('Custom')%>"
+              title="Custom">
+              <span class="project-task-group-span">
+                <i class="fa fa-minus btn-collapse text-secondary cursor-pointer mr-1" value='-'></i>
+                Custom
+              </span>
+            </th>
+            <%end%>
+        </tr>
+        <tr>
+          <%master_task_group = @master_task_groups.detect{|t| t.name == "Group"}%>
+          <%master_task_group.project_tasks.order(:sequence).each do |project_task|%>
+          <% next if ["Plan ID","Legal Plan Name"].include? project_task.name %>
+          <th class="forscroll table-border-width th-font-style column-height"
+            style="<%=find_task_color(master_task_group.name)%>" title="<%=project_task.name%>"><span
+              class="for-span-height"><%=project_task.name%></span></th>
+          <%end%>
+          <%@master_task_groups.reject{|t| t.name == "Group"}.each do |master_task_group|%>
+          <%master_task_group.project_tasks.order(:sequence).each do |project_task|%>
+          <% next if ["Plan ID","Legal Plan Name"].include? project_task.name %>
+          <th class="forscroll table-border-width th-font-style column-height"
+            style="<%=find_task_color(master_task_group.name)%>" title="<%=project_task.name%>"><span
+              class="for-span-height"><%=project_task.name%></span></th>
+          <%end%>
+          <%end%>
+          <%@custom_tasks.each do |project_task|%>
+            <th class="forscroll table-border-width th-font-style column-height"
+            style="<%=find_task_color('Custom')%>" title="<%=project_task.name%>"><span
+              class="for-span-height"><%=project_task.name%></span></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <!--master task groups body created-->
+        <%@projects.each do |project|%>
+        <tr style="background-color: #fff">
+          <td class="table-border-width min-width-for-td"><%=project.plan&.plan_end&.strftime("%D")%></td>
+          <td class="table-border-width min-width-for-td"><%=project.plan&.effective_date_of_service&.strftime("%D")%>
+          </td>
+          <td class="table-border-width min-width-for-td column-height2" title="<%=project.plan.sub_category&.name%>">
+            <span class="for-freeze-span3">
+              <%= project.plan&.sub_category&.name %>
+            </span>
+          </td>
+          <%project_tasks_names = []%>
+          <%@master_task_names_ordered.each do |ppp|%>
+          <% project_task_groups =  project.project_template&.project_task_groups&.reject { |t| t.name == "Group" }%>
+          <%
+            project_task_groups.each do |task_group|
+            @project_task = task_group.project_tasks.find{|p| p.name == ppp}
+            break if @project_task.present? && !project_tasks_names.include?(@project_task.name)
+            end
+            %>
+          <% color_class = ((find_confirmation_type(@project_task&.confirmation_type)&.include?('+') && @project_task&.value&.count == 2) || (!find_confirmation_type(@project_task&.confirmation_type)&.include?('+') && @project_task&.value&.count == 1)) ? 'td-success-color show-modal cursor-pointer' : @project_task.present? ? 'td-danger-color show-modal cursor-pointer' : 'td-secondary-color' %>
+            <td
+              class="table-border-width for-active-border <%=color_class%> pt-3-half td_font_size_small min-width-for-td text-center"
+              data-id="<%= @project_task&.id%>" data-value="<%= @project_task&.value %>"
+              data-confirmation="<%= find_confirmation_type(@project_task&.confirmation_type) %>"
+              project-task-group="<%=@project_task&.project_task_group_id%>"
+              data-description="<%= @project_task&.confirmation_message%>" contenteditable="false">
+              <%# find_confirmation_type(@project_task&.confirmation_type) %>
+              <%if @project_task&.value.present?%>
+              <%= if (find_confirmation_type(@project_task.confirmation_type).include? ('Date'))
+                @project_task.value&.values&.first.to_s.split(': ').last.split('- ').last.split(' ').first
+                else
+                @project_task.value.values.first.to_s.split(': ').last.split(' ').first
+                # @project_task.value&.values&.first.to_s.split(': ').first
+                end %>
+              <%end%>
+            </td>
+          <% project_tasks_names << @project_task&.name %>
+          <%end%>
+        </tr>
+        <%end%>
+        <% count_for_loop = 0
+          @master_task_groups.each do |master_task_group|
+            master_task_group.project_tasks.each do |project_task|
+              count_for_loop = count_for_loop + 1
+            end
+          end
+          count_for_loop = count_for_loop + @custom_tasks.count
+          %>
+        <%19.times.each do%>
+        <tr style="background-color: #fff">
+          <% (count_for_loop - 2).times do |count| %>
+          <td class="pt-3-half table-border-width" contenteditable="true"><%= "&nbsp;".html_safe if count==10 %></td>
+          <%end%>
+        </tr>
+        <%end%>
+        <tr style="background-color: #fff">
+          <% (count_for_loop - 2).times do |count| %>
+          <td class="pt-3-half table-border-width td_font_size text-center for_sticky_bottom" contenteditable="true">
+            0 %</td>
+          <%end%>
+        </tr>
+      </tbody>
+    </table>
+    <%= render 'modal'%>
+    <%= render 'notes_modal'%>
+    <%= render 'new_note'%>
+    <%= render 'edit_note'%>
+    <%= render 'messages_modal'%>
+    <%= render 'new_message'%>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+
+<div class="pl-4 pr-4 " id="show-view">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <% if params[:project_task_group].present? && params[:project_task_group] != "undefined"%>
+            <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=clients_path%>>Clients</a></li>
+            <% if @project_task.project_task_group.project_template.projects.first&.plan&.client.present? %>
+              <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=client_path(id: @project_task.project_task_group.project_template.projects.first.plan.client)%>><%= @project_task.project_task_group.project_template.projects.first&.plan&.client&.name %></a></li>
+            <% end %>
+            <%if @project_task.project_task_group.project_template.projects.present?%>
+              <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=plan_path(id: @project_task.project_task_group.project_template.projects.first.plan)%>><%= @project_task.project_task_group.project_template.projects.first&.plan&.legal_plan_name %></a></li>
+              <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' title='<%=@project_task.project_task_group.project_template.projects.first.name%>' href=<%=project_path(id: @project_task.project_task_group.project_template.projects.first,plans: @project_task.project_task_group.project_template.projects.first.plan.id)%>><%= truncate(@project_task.project_task_group.project_template.projects.first.name, length: 30) %></a></li>
+            <%end%>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=show_template_task_project_path(@project_task.project_task_group, project_task_group: @project_task.project_task_group.id)%>><%= @project_task.project_task_group&.name %></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><p class="client-font-size pl-4"><%= @project_task.name %></p>
+              <%if @project_task.project_task_group&.name != "Data Collection" %>
+                <a href=<%=edit_project_task_path(@project_task,task: @project_task, project_show_reference: true)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>            </a>
+              <%end%>
+            </li>
+          <%else%>
+            <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=project_templates_path%>>Templates</a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=project_template_path(@project_task.project_task_group&.project_template)%>><%= @project_task.project_task_group&.project_template&.name %></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=show_template_task_project_path(@project_task.project_task_group)%>><%= @project_task.project_task_group&.name %></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><p class="client-font-size pl-4"><%= @project_task.name %></p>
+            <%if @project_task.project_task_group&.name != "Data Collection" %>
+              <a href=<%=edit_project_task_path(@project_task,task: @project_task)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>            </a>
+            <%end%>
+          <% end %>
+        </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="pl-4 pr-4">
+  <div class="row ">
+    <div class="col-lg-5">
+      <div class="card card-form__body">
+        <div class="table-responsive">
+          <table class="table mb-0 thead-border-top-0 mt-1  table-hover table-bordered">
+            <tbody>
+              <tr>
+                <td><strong> Task Group</strong> </td>
+                <td> <%= @project_task.project_task_group.name%> </td>
+              </tr>
+              <tr>
+                <td><strong> Time Code</strong> </td>
+                <td> <%= @project_task.time_code%> </td>
+              </tr>
+              <tr>
+                <td><strong> Status</strong> </td>
+                <td> <%= @project_task.status ? "Active" : "Inactive"%> </td>
+              </tr>
+              <tr>
+                <td><strong> Assigned To</strong> </td>
+                <td> <%= @project_task.assigned_to%> </td>
+              </tr>
+              <tr>
+                <td><strong> Review Step</strong> </td>
+                <td> <%= @project_task.review_step%> </td>
+              </tr>
+              <tr>
+                <td><strong>Days To Complete</strong> </td>
+                <td> <%= @project_task.days_to_complete%> </td>
+              </tr>
+              <tr>
+                <td><strong> Workqueue</strong> </td>
+                <td> <%= SubCategory.find(@project_task.workqueue)&.name if @project_task.workqueue.present?%> </td>
+              </tr>
+              <tr>
+                <td><strong> Confirmation Type</strong> </td>
+                <td> <%= find_confirmation_type(@project_task.confirmation_type)%> </td>
+              </tr>
+              <tr>
+                <td><strong> Completed On</strong></td>
+                <td>
+                  <%= @project_task.completed_on&.strftime('%D')%>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="show-modal ml-auto cursor-pointer float-right" height="24" viewBox="0 0 24 24" width="24"
+                  data-id="<%= @project_task&.id%>" data-value="<%= @project_task&.value %>"
+                      data-confirmation="<%= find_confirmation_type(@project_task&.confirmation_type) %>"
+                      project-task-group="<%=@project_task&.project_task_group_id%>"
+                      data-description="<%= @project_task&.confirmation_message%>">
+                  <path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/>
+                  </svg>
+                </td>
+              </tr>
+              <tr>
+                <td><strong> Confirmation Message</strong> </td>
+                <td> <%=sanitize @project_task&.confirmation_message&.gsub(/\n/, '<br/>')%> </td>
+              </tr>
+            </tbody>
+          </table>
+          <%= render 'modal'%>
+          <%= render 'notes_modal'%>
+          <%= render 'new_note'%>
+          <%= render 'edit_note'%>
+          <%= render 'messages_modal'%>
+          <%= render 'new_message'%>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

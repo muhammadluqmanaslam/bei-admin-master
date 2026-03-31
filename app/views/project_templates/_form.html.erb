@@ -1,0 +1,59 @@
+<div class="row mt-4" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_field :name %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type=hidden value=<%=params[:template]%> name="template">
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+  <label for="project_template_project_type_id">Template Type<span class="required"></span></label>
+    <%= f.select :project_type,options_for_select(@project_types.collect{ |u| [u.name, u.id]},@project_template[:project_type]) , { hide_label:true,:include_blank => '-- Select One --'} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+  <label for="project_template_project_type_id">Status</label>
+    <%= f.select :active ,options_for_select([["Active", true], ["Inactive", false]],@project_template[:active]) , { hide_label:true} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_area :description %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :include_census %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+
+<div class="actions col-lg-12">
+  <div class="row mb-5 mt-3 ml-5">
+    <div class="col-lg-5 left-move"></div>
+    <div class="left-move">
+      <%= f.submit value: "Save", class: "btn btn-primary"%>
+    </div>
+    <div class="ml-2">
+    <%if params[:template].present?%>
+      <%= link_to 'Cancel', project_template_path(params[:template]), class: "btn btn-secondary " %>
+    <%else%>
+      <%= link_to 'Cancel', project_templates_path, class: "btn btn-secondary " %>
+    <%end%>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<div class='pl-4 pr-4 ' id='show-view'>
+  <div class='page__heading d-flex align-items-center'>
+    <div class='flex'>
+      <nav aria-label='breadcrumb'>
+        <ol class='breadcrumb mb-0'>
+          <li class='breadcrumb-item'><a href=<%=master_template_path%>><svg xmlns='http://www.w3.org/2000/svg' class='home-svg-icon' viewBox='0 0 24 24' fill='#666' width='20px' height='20px'><path d='M0 0h24v24H0z' fill='none'/><path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/></svg></a></li>
+          <li class='breadcrumb-item active' aria-current='page'><a class='breadcrumb-text-padding' href=<%=blast_emails_path%>>Blast Email</a></li>
+          <li class='breadcrumb-item active' aria-current='page'><p class='client-font-size pl-4'><%= @blast_email.name %></p>
+            <a href=<%=edit_blast_email_path(@blast_email)%>>
+           <svg xmlns='http://www.w3.org/2000/svg' class='edit-svg-icon tableicons ml-4' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class='pl-4 pr-4'>
+  <div class='row '>
+    <div class='col-lg-5'>
+      <div class='card card-form__body'>
+        <div class='table-responsive'>
+          <table class='table mb-0 thead-border-top-0 mt-1  table-hover table-bordered'>
+            <tbody>
+              <tr>
+                <td><strong>Created On:</strong></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td><strong>Name:</strong></td>
+                <td><%= @blast_email.name %></td>
+              </tr>
+              <td> <strong>Description:</strong></td>
+              <td><%= @blast_email.description %></td>
+              <tr>
+              </tr>
+              <td><strong>Category:</strong></td>
+              <td><%= find_blast_email_category(@blast_email.blast_email_category) %></td>
+              <tr>
+              </tr>
+              <td> <strong>Use html:</strong></td>
+              <td><%= @blast_email.use_html %></td>
+              <tr>
+              </tr>
+              <td> <strong>Mailing Type:</strong></td>
+              <td><%= find_mailing_type(@blast_email.mailing_type) %></td>
+              <tr>
+              </tr>
+              <td> <strong>Last Sent On:</strong></td>
+              <td></td>
+              <tr>
+              </tr>
+              <td> <strong>Last Sent By:</strong></td>
+              <td></td>
+              <tr>
+              </tr>
+              <td> <strong>Created By:</strong></td>
+              <td></td>
+              <tr>
+              </tr>
+              <td> <strong>Updated On:</strong></td>
+              <td></td>
+              <tr>
+              </tr>
+              <td> <strong>Updated By:</strong></td>
+              <td></td>
+              <tr>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

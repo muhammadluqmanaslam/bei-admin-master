@@ -1,0 +1,59 @@
+<div class="pl-4 pr-4 ">
+    <div class="page__heading d-flex align-items-center">
+      <div class="flex">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=reports_workqueue_path%>>Reports Work Queue</a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="pl-4 pr-4">
+    <div class="card card-form__body">
+    <div class="row">
+      <div class=" col-lg-3 pl-4 pt-1">
+        <%=select_tag('report_workqueue',options_from_collection_for_select(@work_queues,'id','name'), prompt: "--Select a Workqueue--", class: 'form-control') %>
+      </div>
+      <div class="col-lg-2 pt-1">
+        <%=select_tag('project_task_status',options_for_select([['Active',1],['Inactive',0]]),prompt: "--Select a Status--", class: 'form-control') %>
+      </div>
+      <div class="col-lg-3 pl-4 pt-1">
+        <%=select_tag('project_task_confirmation',options_for_select([['Confirmed Only',1],['Unconfirmed Only',0]]),prompt: "--Show All--", class: 'form-control loggin_page_input_width') %>
+      </div>
+    </div>
+      <div class = "table-responsive pl-2 pr-2">
+        <table class="table tableWithPagination mb-0 thead-border-top-0 mt-1 dataWork" id="workqueue_table">
+          <thead class="table-info">
+            <tr>
+              <th>Client Name</th>
+              <th>Plan Name</th>
+              <th>Project Name</th>
+              <th>Task Group</th>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Confirmation Status</th>
+              <th>Project End Date</th>
+              <th>Confirmed On</th>
+            </tr>
+          </thead>
+          <tbody id="workqueue">
+          </tbody>
+        </table>
+      </div>
+      <%= render 'modal'%>
+      <%= render 'notes_modal'%>
+      <%= render 'new_note'%>
+      <%= render 'edit_note'%>
+      <%= render 'messages_modal'%>
+      <%= render 'new_message'%>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.onload = function (){
+  $('input').change();
+  }
+</script>

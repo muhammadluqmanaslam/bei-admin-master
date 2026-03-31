@@ -1,0 +1,88 @@
+<div class="pl-4 pr-4 " id="show-view">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a class='breadcrumb-text-padding' href=<%=project_templates_path%>>Templates</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><p class="client-font-size pl-4"><%= @project_template.name %></p><a href=<%=edit_project_template_path(@project_template,template: @project_template.id)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="pl-4 pr-4">
+  <div class="row ">
+    <div class="col-lg-5">
+      <div class="card card-form__body">
+        <div class="table-responsive">
+          <table class="table mb-0 thead-border-top-0 mt-1  table-hover table-bordered">
+            <tbody>
+              <tr>
+                <td><strong> Template Type</strong> </td>
+                <td> <%= @project_type%> </td>
+              </tr>
+              <tr>
+                <td><strong> Template Name</strong> </td>
+                <td> <%= @project_template.name %> </td>
+              </tr>
+              <tr>
+                <td><strong> Description</strong> </td>
+                <td> <%=@project_template.description%> </td>
+              </tr>
+              <% if @project_template.include_census %>
+                <tr>
+                  <td><strong> Include Census</strong></td>
+                  <td><%= @project_template.include_census %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pl-4 pr-4">
+  <div class="card card-form__body">
+    <div class="row">
+      <div class="col-lg-4 pl-4"><h2 class="text-muted">Task Groups</h2></div>
+      <div class="col-lg-2 offset-lg-6">
+        <%=link_to 'Add New Task Group',new_project_task_group_path(template: @project_template.id,root: 1), class:"btn btn-primary m-1 float-right mr-2"%>
+      </div>
+    </div>
+    <div class="table-responsive pl-2 pr-2">
+      <table class="table mb-0 thead-border-top-0 mt-1  table-hover">
+        <thead class="table-info">
+          <tr>
+            <th>No.</th>
+            <th>Name</th>
+            <th>Active</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <%counter = 0%>
+        <%#class="sortable task-group-sortable" id="project_template_project_task_group_sortable"%>
+        <tbody>
+          <% @project_task_groups.each do |project_task_group| %>
+            <%if show_task_group?(project_task_group)%>
+              <tr>
+                <td class="redirect_to_show cursor-pointer" id = "<%= project_task_group.sequence %>" data-url=<%=show_template_task_project_path(project_task_group)  %>><%=counter = counter+1%></td>
+                <td class="redirect_to_show cursor-pointer" id = "<%= project_task_group.sequence %>" data-url=<%=show_template_task_project_path(project_task_group)  %>><%= project_task_group.name %></td>
+                <td class="redirect_to_show cursor-pointer" id = "<%= project_task_group.sequence %>" data-url=<%=show_template_task_project_path(project_task_group)  %>><%= project_task_group.active%></td>
+                <td>
+                <%if project_task_group.name != "Data Collection" %>
+                  <a href=<%=edit_project_task_group_path(project_task_group,template: project_task_group.project_template_id)%>><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+                  <a data-confirm="Are you sure?" rel="nofollow" data-method="delete"
+                    href=<%=project_task_group_path(project_task_group,template: project_task_group.project_template_id)%>><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></a>
+                  <%end%>
+                </td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

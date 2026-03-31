@@ -1,0 +1,61 @@
+<div class="pl-4 pr-4 " id="show-view">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=master_task_groups_path%>>Master Task Groups</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><p class="client-font-size pl-4"><%= @project_task_group.name %></p></li>
+            <a href=<%=edit_master_task_group_path(@project_task_group,master_task_group: true)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <div class="pl-4 pr-4"  >
+    <div class="card card-form__body">
+      <div class="row">
+        <div class="col-lg-4 pl-4"><h2 class="text-muted">Task</h2></div>
+          <div class="col-lg-2 offset-lg-6">
+            <%=link_to 'Add New Task',new_master_task_path(master_task_group_show: true,template: @project_task_group.project_template.id,task_group: @project_task_group.id), class:"btn btn-primary m-1 float-right mr-2" %>
+          </div>
+      </div>
+      <div class="table-responsive pl-2 pr-2">
+        <table class="table mb-0 thead-border-top-0 mt-1  table-hover">
+          <thead class="table-info">
+            <tr>
+              <th>No.</th>
+              <th>Name</th>
+              <!--th>Username</th-->
+              <th>Completed On</th>
+              <!--th>Override On</th-->
+              <th>Status</th>
+              <th>WorkQueue</th>
+              <th>Confirmation Type</th>
+              <th>Confirmation Message</th>
+              <th style="width: 85px;">Action</th>
+            </tr>
+          </thead>
+          <tbody class="task-sortable" id = "project-project-task-sortable">
+          <% counter=0%>
+            <% @project_tasks.each do |template_task| %>
+              <tr>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%=counter=counter+1%></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%=template_task.name %></td>
+                <!--td class="redirect_to_show cursor-pointer" data-url=<%= project_task_path(template_task) %>><%=template_task.bei_employee&.username ? template_task.bei_employee&.username : "Unassigned"%></td-->
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%=template_task.completed_on&.strftime('%D')%></td>
+                <!--td class="redirect_to_show cursor-pointer" data-url=<%= project_task_path(template_task) %>><%=template_task.overide_on%></td-->
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%=template_task.status ? "Active" : "Inactive" %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%= find_workqueue(template_task.workqueue)%></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%= find_confirmation_type(template_task.confirmation_type) %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= master_task_show_path(template_task,master_task_group_show: true) %>><%= template_task.confirmation_message%></td>
+                <td>
+                  <a href=<%=edit_master_task_path(template_task,master_task_group_show: true,template: template_task.project_template_id,task_group: params[:id])%> ><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+                  <a data-confirm="Are you sure?" rel="nofollow" data-method="delete" href=<%=master_task_delete_path(template_task,template: template_task.project_template_id,task_group: params[:id],master_task_group_show: true)%>><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></a></tr>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,10 @@
+<div class="container flash-custom pl-0 mt-4" style="width: 600px;">
+	<% flash.each do |name, msg| %>
+		<div class="alert alert-<%= name == "notice"? "success" : "danger" %> alert-dismissible fade show mb-0">
+			<button type="button" class="close text-black" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+			<%= msg %>
+		</div>
+	<% end %>
+</div>

@@ -1,0 +1,572 @@
+<div class="container-fluid page__heading-container">
+
+  <div class='card card-form__body mt-4'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Task History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Task Name</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Is Submitted</th>
+            <th>New Is Submitted</th>
+            <th>Old Task Name</th>
+            <th>New Task Name</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%@task.versions.each do |version|%>
+            <tr class="table-head-width-set">
+              <td><%= version.item_id%></td>
+              <td><%= @task.task_name%></td>
+              <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+              <td><%= version.event%></td>
+              <td><%= version.changeset[:is_submitted][0] if version.changeset[:is_submitted].present?%></td>
+              <td><%= version.changeset[:is_submitted][1] if version.changeset[:is_submitted].present?%></td>
+              <td><%= version.changeset[:task_name][0] if version.changeset[:task_name].present?%></td>
+              <td><%= version.changeset[:task_name][1] if version.changeset[:task_name].present?%></td>
+              <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+              <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-2'>Address History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Address1</th>
+            <th>New Address1</th>
+            <th>Old Address2</th>
+            <th>New Address2</th>
+            <th>Old City</th>
+            <th>New City</th>
+            <th>Old State</th>
+            <th>New State</th>
+            <th>Old Active</th>
+            <th>New Active</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+        <% @address_mappings.each do |address_mapping|%>
+          <%address_type = address_mapping.versions%>
+            <%address_mapping.address.versions.each_with_index do |version,index|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td><%= version.item_type%></td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:address1][0] if version.changeset[:address1].present?%></td>
+                <td><%= version.changeset[:address1][1] if version.changeset[:address1].present?%></td>
+                <td><%= version.changeset[:address2][0] if version.changeset[:address2].present?%></td>
+                <td><%= version.changeset[:address2][1] if version.changeset[:address2].present?%></td>
+                <td><%= version.changeset[:city][0] if version.changeset[:city].present?%></td>
+                <td><%= version.changeset[:city][1] if version.changeset[:city].present?%></td>
+                <td><%= version.changeset[:state][0] if version.changeset[:state].present?%></td>
+                <td><%= version.changeset[:state][1] if version.changeset[:state].present?%></td>
+                <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Contact Numbers History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Number</th>
+            <th>New Number</th>
+            <th>Old Contact Type</th>
+            <th>New Contact Type</th>
+            <th>Old Active</th>
+            <th>New Active</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @contact_numbers.each do |contact_number|%>
+            <%contact_number.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td><%= version.item_type%></td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:number][0] if version.changeset[:number].present?%></td>
+                <td><%= version.changeset[:number][1] if version.changeset[:number].present?%></td>
+                <td><%= version.changeset[:contact_type][0] if version.changeset[:contact_type].present?%></td>
+                <td><%= version.changeset[:contact_type][1] if version.changeset[:contact_type].present?%></td>
+                <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Company History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Company Name</th>
+            <th>New Company Name</th>
+            <th>Old EIN</th>
+            <th>New EIN</th>
+            <th>Old Fiscal Year End</th>
+            <th>New Fiscal Year End</th>
+            <th>Old Entity Type</th>
+            <th>New Entity Type</th>
+            <th>Old NAIC Code</th>
+            <th>New NAIC Code</th>
+            <th>Old Payroll Provider</th>
+            <th>New Payroll Provider</th>
+            <th>Old Payroll Frequency</th>
+            <th>New Payroll Frequency</th>
+            <th>Old Active</th>
+            <th>New Active</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @companies.each do |company|%>
+            <%company.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td><%= version.item_type%></td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:company_name][0] if version.changeset[:company_name].present?%></td>
+                <td><%= version.changeset[:company_name][1] if version.changeset[:company_name].present?%></td>
+                <td><%= version.changeset[:ein][0] if version.changeset[:ein].present?%></td>
+                <td><%= version.changeset[:ein][1] if version.changeset[:ein].present?%></td>
+                <td><%= version.changeset[:fiscal_year_end][0].strftime("%m/%d/%y") if version.changeset[:fiscal_year_end].present? && version.changeset[:fiscal_year_end][0].present?%></td>
+                <td><%= version.changeset[:fiscal_year_end][1].strftime("%m/%d/%y") if version.changeset[:fiscal_year_end].present? && version.changeset[:fiscal_year_end][1].present?%></td>
+                <td><%= version.changeset[:entity_type][0] if version.changeset[:entity_type].present?%></td>
+                <td><%= version.changeset[:entity_type][1] if version.changeset[:entity_type].present?%></td>
+                <td><%= version.changeset[:naic_code][0] if version.changeset[:naic_code].present?%></td>
+                <td><%= version.changeset[:naic_code][1] if version.changeset[:naic_code].present?%></td>
+                <td><%= version.changeset[:payroll_provider][0] if version.changeset[:payroll_provider].present?%></td>
+                <td><%= version.changeset[:payroll_provider][1] if version.changeset[:payroll_provider].present?%></td>
+                <td><%= version.changeset[:payroll_frequency][0] if version.changeset[:payroll_frequency].present?%></td>
+                <td><%= version.changeset[:payroll_frequency][1] if version.changeset[:payroll_frequency].present?%></td>
+                <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Principal History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Name</th>
+            <th>New Name</th>
+            <th>Old Title</th>
+            <th>New Title</th>
+            <th>Old Is Officer?</th>
+            <th>New Is Officer?</th>
+            <th>Old Ownership</th>
+            <th>New Ownership</th>
+            <th>Old Active</th>
+            <th>New Active</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @principals.each do |principal|%>
+            <%principal.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td><%= version.item_type%></td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:name][0] if version.changeset[:name].present?%></td>
+                <td><%= version.changeset[:name][1] if version.changeset[:name].present?%></td>
+                <td><%= version.changeset[:title][0] if version.changeset[:title].present?%></td>
+                <td><%= version.changeset[:title][1] if version.changeset[:title].present?%></td>
+                <td><%= version.changeset[:officer][0] if version.changeset[:officer].present?%></td>
+                <td><%= version.changeset[:officer][1] if version.changeset[:officer].present?%></td>
+                <td><%= version.changeset[:ownership][0] if version.changeset[:ownership].present?%></td>
+                <td><%= version.changeset[:ownership][1] if version.changeset[:ownership].present?%></td>
+                <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Family History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Name</th>
+            <th>New Name</th>
+            <th>Old Relationship</th>
+            <th>New Relationship</th>
+            <th>Old Related To</th>
+            <th>New Related To</th>
+            <th>Old Active</th>
+            <th>New Active</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @families.each do |family|%>
+            <%family.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td><%= version.item_type%></td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:name][0] if version.changeset[:name].present?%></td>
+                <td><%= version.changeset[:name][1] if version.changeset[:name].present?%></td>
+                <td><%= version.changeset[:relationship][0] if version.changeset[:relationship].present?%></td>
+                <td><%= version.changeset[:relationship][1] if version.changeset[:relationship].present?%></td>
+                <td><%= @principals.detect{|principal| principal.id == version.changeset[:related_to][0].to_i}&.name if version.changeset[:related_to].present?%></td>
+                <td><%= @principals.detect{|principal| principal.id == version.changeset[:related_to][1].to_i}&.name if version.changeset[:related_to].present?%></td>
+                <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Business History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Name</th>
+            <th>New Name</th>
+            <th>Old EIN</th>
+            <th>New EIN</th>
+            <th>Old Date Purchase Or Sold</th>
+            <th>New Date Purchase Or Sold</th>
+            <th>Old Address</th>
+            <th>New Address</th>
+            <th>Old City</th>
+            <th>New City</th>
+            <th>Old State</th>
+            <th>New State</th>
+            <th>Old Zip</th>
+            <th>New Zip</th>
+            <th>Old Phone</th>
+            <th>New Phone</th>
+            <th>Old Does Company Have Employees</th>
+            <th>New Does Company Have Employees</th>
+            <th>Old Qualified Plan Sponsored</th>
+            <th>New Qualified Plan Sponsored</th>
+            <th>Old Entity Type</th>
+            <th>New Entity Type</th>
+            <th>Old Active</th>
+            <th>New Active</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @businesses.each do |business|%>
+            <%business.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td><%= version.item_type%></td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:name][0] if version.changeset[:name].present?%></td>
+                <td><%= version.changeset[:name][1] if version.changeset[:name].present?%></td>
+                <td><%= version.changeset[:ein][0] if version.changeset[:ein].present?%></td>
+                <td><%= version.changeset[:ein][1] if version.changeset[:ein].present?%></td>
+                <td><%= version.changeset[:date_purchased_or_sold][0].strftime("%m/%d/%y") if version.changeset[:date_purchased_or_sold].present? && version.changeset[:date_purchased_or_sold][0].present?%></td>
+                <td><%= version.changeset[:date_purchased_or_sold][1].strftime("%m/%d/%y") if version.changeset[:date_purchased_or_sold].present? && version.changeset[:date_purchased_or_sold][1].present?%></td>
+                <td><%= version.changeset[:address][0] if version.changeset[:address].present?%></td>
+                <td><%= version.changeset[:address][1] if version.changeset[:address].present?%></td>
+                <td><%= version.changeset[:city][0] if version.changeset[:city].present?%></td>
+                <td><%= version.changeset[:city][1] if version.changeset[:city].present?%></td>
+                <td><%= version.changeset[:state][0] if version.changeset[:state].present?%></td>
+                <td><%= version.changeset[:state][1] if version.changeset[:state].present?%></td>
+                <td><%= version.changeset[:zip][0] if version.changeset[:zip].present?%></td>
+                <td><%= version.changeset[:zip][1] if version.changeset[:zip].present?%></td>
+                <td><%= version.changeset[:phone][0] if version.changeset[:phone].present? %></td>
+                <td><%= version.changeset[:phone][1] if version.changeset[:phone].present? %></td>
+                <td><%= version.changeset[:does_company_have_employees][0] if version.changeset[:does_company_have_employees].present?%></td>
+                <td><%= version.changeset[:does_company_have_employees][1] if version.changeset[:does_company_have_employees].present?%></td>
+                <td><%= version.changeset[:qualified_plan_sponsored][0] if version.changeset[:qualified_plan_sponsored].present?%></td>
+                <td><%= version.changeset[:qualified_plan_sponsored][1] if version.changeset[:qualified_plan_sponsored].present?%></td>
+                <td><%= version.changeset[:entity_type][0] if version.changeset[:entity_type].present?%></td>
+                <td><%= version.changeset[:entity_type][1] if version.changeset[:entity_type].present?%></td>
+                <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Plans History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Answer</th>
+            <th>New Answer</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @plans.each do |plan|%>
+            <%plan.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td> Plans</td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:answer][0] if version.changeset[:answer].present?%></td>
+                <td><%= version.changeset[:answer][1] if version.changeset[:answer].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>5500 History</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>ID</th>
+            <th>Data Collection Step</th>
+            <th>Who Change It?</th>
+            <th>Event</th>
+            <th>Old Answer</th>
+            <th>New Answer</th>
+            <th>Old Update Time</th>
+            <th>New Update Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @fifty_five_hundreds.each do |fifty_five_hundred|%>
+            <%fifty_five_hundred.versions.each do |version|%>
+              <tr class="table-head-width-set">
+                <td><%= version.item_id%></td>
+                <td> 5500</td>
+                <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+                <td><%= version.event%></td>
+                <td><%= version.changeset[:answer][0] if version.changeset[:answer].present?%></td>
+                <td><%= version.changeset[:answer][1] if version.changeset[:answer].present?%></td>
+                <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+                <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+              </tr>
+            <%end%>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class='row'>
+      <div class='col-lg-4 pl-4 mt-3'><h5 class='text-muted pt-2'>Employee History</h5></div>
+    </div>
+    <table class='table-responsive pl-2 pr-2 table mb-0 thead-border-top-0 mt-1  table-hover'>
+      <thead class='table-info'>
+        <tr class="table-head-width-set">
+          <th>ID</th>
+          <th>Data Collection Step</th>
+          <th>Who Change It?</th>
+          <th>Event</th>
+          <th>Old First Name</th>
+          <th>New First Name</th>
+          <th>Old Last Name</th>
+          <th>New Last Name</th>
+          <th>Old SSN</th>
+          <th>New SSN</th>
+          <th>Old Gender</th>
+          <th>New Gender</th>
+          <th>Old Date Of Birth </th>
+          <th>New Date Of Birth</th>
+          <th>Old Date Of Hire</th>
+          <th>New Date Of Hire</th>
+          <th>Old Date Of Termination</th>
+          <th>New Date Of Termination</th>
+          <th>Old Date Of Retire</th>
+          <th>New Date Of Retire</th>
+          <th>Old Compensation</th>
+          <th>New Compensation</th>
+          <th>Old Hours</th>
+          <th>New Hours</th>
+          <th>Old Pre Tax Salary Deferal</th>
+          <th>New Pre Tax Salary Deferal</th>
+          <th>Old Roth Salary Deferal</th>
+          <th>New Roth Salary Deferal</th>
+          <th>Old Employee Match</th>
+          <th>New Employee Match</th>
+          <th>Old Company Division</th>
+          <th>New Company Division</th>
+          <th>Old Union Employee</th>
+          <th>New Union Employee</th>
+          <th>Old Status</th>
+          <th>New Status</th>
+          <th>Old Active</th>
+          <th>New Active</th>
+          <th>Old Update Time</th>
+          <th>New Update Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @employees.each do |employee|%>
+          <%employee.versions.each do |version|%>
+            <tr class="table-head-width-set">
+              <td><%= version.item_id%></td>
+              <td><%= version.item_type%></td>
+              <td><%= User.find_by(id: version.whodunnit)&.username%></td>
+              <td><%= version.event%></td>
+              <td><%= version.changeset[:first_name][0] if version.changeset[:first_name].present?%></td>
+              <td><%= version.changeset[:first_name][1] if version.changeset[:first_name].present?%></td>
+              <td><%= version.changeset[:last_name][0] if version.changeset[:last_name].present?%></td>
+              <td><%= version.changeset[:last_name][1] if version.changeset[:last_name].present?%></td>
+              <td><%= version.changeset[:ssn][0] if version.changeset[:ssn].present?%></td>
+              <td><%= version.changeset[:ssn][1] if version.changeset[:ssn].present?%></td>
+              <td><%= version.changeset[:gender][0] if version.changeset[:gender].present?%></td>
+              <td><%= version.changeset[:gender][1] if version.changeset[:gender].present?%></td>
+              <td><%= version.changeset[:date_of_birth][0].strftime("%m/%d/%y") if version.changeset[:date_of_birth].present? && version.changeset[:date_of_birth][0].present?%></td>
+              <td><%= version.changeset[:date_of_birth][1].strftime("%m/%d/%y") if version.changeset[:date_of_birth].present? && version.changeset[:date_of_birth][1].present?%></td>
+              <td><%= version.changeset[:original_date_of_hire][0].strftime("%m/%d/%y") if version.changeset[:original_date_of_hire].present? && version.changeset[:original_date_of_hire][0].present?%></td>
+              <td><%= version.changeset[:original_date_of_hire][1].strftime("%m/%d/%y") if version.changeset[:original_date_of_hire].present? && version.changeset[:original_date_of_hire][1].present?%></td>
+              <td><%= version.changeset[:date_of_termination][0].strftime("%m/%d/%y") if version.changeset[:date_of_termination].present? && version.changeset[:date_of_termination][0].present?%></td>
+              <td><%= version.changeset[:date_of_termination][1].strftime("%m/%d/%y") if version.changeset[:date_of_termination].present? && version.changeset[:date_of_termination][1].present?%></td>
+              <td><%= version.changeset[:date_of_retire][0].strftime("%m/%d/%y") if version.changeset[:date_of_retire].present? && version.changeset[:date_of_retire][0].present?%></td>
+              <td><%= version.changeset[:date_of_retire][1].strftime("%m/%d/%y") if version.changeset[:date_of_retire].present? && version.changeset[:date_of_retire][1].present?%></td>
+              <td><%= version.changeset[:compensation][0] if version.changeset[:compensation].present?%></td>
+              <td><%= version.changeset[:compensation][1] if version.changeset[:compensation].present?%></td>
+              <td><%= version.changeset[:hours][0] if version.changeset[:hours].present?%></td>
+              <td><%= version.changeset[:hours][1] if version.changeset[:hours].present?%></td>
+              <td><%= version.changeset[:pre_tax_salary_deferal][0] if version.changeset[:pre_tax_salary_deferal].present?%></td>
+              <td><%= version.changeset[:pre_tax_salary_deferal][1] if version.changeset[:pre_tax_salary_deferal].present?%></td>
+              <td><%= version.changeset[:roth_salary_deferal][0] if version.changeset[:roth_salary_deferal].present?%></td>
+              <td><%= version.changeset[:roth_salary_deferal][1] if version.changeset[:roth_salary_deferal].present?%></td>
+              <td><%= version.changeset[:employee_match][0] if version.changeset[:employee_match].present?%></td>
+              <td><%= version.changeset[:employee_match][1] if version.changeset[:employee_match].present?%></td>
+              <td><%= version.changeset[:company_division][0] if version.changeset[:company_division].present?%></td>
+              <td><%= version.changeset[:company_division][1] if version.changeset[:company_division].present?%></td>
+              <td><%= version.changeset[:union_employee][0] if version.changeset[:union_employee].present?%></td>
+              <td><%= version.changeset[:union_employee][1] if version.changeset[:union_employee].present?%></td>
+              <td><%= version.changeset[:status][0] if version.changeset[:status].present?%></td>
+              <td><%= version.changeset[:status][1] if version.changeset[:status].present?%></td>
+              <td><%= version.changeset[:active][0] if version.changeset[:active].present?%></td>
+              <td><%= version.changeset[:active][1] if version.changeset[:active].present?%></td>
+              <td><%= version.changeset[:updated_at][0].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][0].present?%></td>
+              <td><%= version.changeset[:updated_at][1].strftime("%m/%d/%y %I:%M %p") if version.changeset[:updated_at].present? && version.changeset[:updated_at][1].present?%></td>
+            </tr>
+          <%end%>
+        <%end%>
+      </tbody>
+    </table>
+  </div>
+
+</div>

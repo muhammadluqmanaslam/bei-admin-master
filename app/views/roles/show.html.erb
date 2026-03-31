@@ -1,0 +1,26 @@
+<div class="container-fluid page__heading-container formargintop aftercol" id="show-view">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <h1 class="m-0"><%=  @roles_right.role.name %><a href=<%=edit_role_path(@roles_right.role_id,roles: true)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a></h1>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid page__container"  > 
+  <div class= "row ">
+    <div class="col-lg-5">
+      <div class="card card-form__body">
+        <div class = "table-responsive">
+          <table class="table mb-0 thead-border-top-0 mt-1  table-hover table-bordered">
+            <tbody>
+              <tr>
+                <td> <strong>Rights </strong></td>
+                <td> <%=parse_json_array(@roles_right.role_type)%> </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="row mt-4" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="project_task_task_group_id">Template Name<span class="required"></span></label>
+      <%= f.select :project_template_id,options_for_select(@project_templates.collect{ |u| [u.name, u.id]}, @project_task_group[:project_template_id] || params[:template] || params[:id] || params[:master_template]) , {hide_label: true, :include_blank => '-- Select One --'}, disabled: params[:template].present? || params[:master_template] || @is_master_task_group || params[:project_task_groups].present? || params[:project_task_group_id].present?%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type=hidden value=<%=params[:master_task_group]%> name="master_task_group">
+<input type=hidden value=<%=params[:project_task_groups]%> name="project_task_group_id">
+<input type=hidden value=<%=params[:project_task_group_id]%> name="project_task_group_id">
+<input type=hidden value=<%=params[:task_group]%> name="task_group">
+<input type=hidden value=<%=params[:template]%> name="template">
+<input type=hidden value=<%=params[:master_template]%> name="template">
+<input type=hidden value=<%=params[:project]%> name="project">
+<input type=hidden value=<%=params[:root]%> name = "root">
+<input type=hidden value=<%=params[:project_show_reference]%> name = "project_show_reference">
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_field :name%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :active%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="actions col-lg-12 mt-3">
+  <div class="row mb-5 ml-5">
+    <div class="col-lg-5 left-move"></div>
+    <div class="left-move">
+      <%= f.submit value: "Save", class: "btn btn-primary"%>
+    </div>
+    <div class="ml-2">
+    <%if params[:project].present? && params[:template].present?%>
+      <%= link_to 'Cancel', project_path(params[:project],plans: Project.find(params[:project]).plan.id), class: "btn btn-secondary " %>
+    <%elsif params[:project].present? && params[:template].present?%>
+      <%= link_to 'Cancel', project_path(params[:project],plans: Project.find(params[:project]).plan.id), class: "btn btn-secondary " %>
+    <%elsif params[:master_task_group].present? %>
+      <%=link_to 'Cancel', master_task_group_show_path(@project_task_group), class: "btn btn-secondary " %>
+    <%elsif params[:master_template].present? || @is_master_task_group == true%>
+      <%=link_to 'Cancel', master_task_groups_path, class: "btn btn-secondary " %>
+    <%elsif params[:template].present? %>
+      <%=link_to 'Cancel', project_template_path(params[:template]), class: "btn btn-secondary " %>
+    <%elsif params[:project_task_groups].present? %>
+      <% if params[:project_show_reference] %>
+        <%= link_to 'Cancel', show_template_task_project_path(params[:project_task_groups],project_task_group: @project_task_group.id), class: "btn btn-secondary " %>
+      <%else%>
+        <%= link_to 'Cancel', show_template_task_project_path(params[:project_task_groups]), class: "btn btn-secondary " %>
+      <%end%>
+    <%elsif params[:project_task_group_id].present?%>
+      <% if  params[:project_show_reference] %>
+          <%= link_to 'Cancel', show_template_task_project_path(params[:project_task_group_id],project_task_group: @project_task_group.id), class: "btn btn-secondary " %>
+      <%else%>
+        <%= link_to 'Cancel', show_template_task_project_path(params[:project_task_group_id]), class: "btn btn-secondary " %>
+      <%end%>
+    <%else%>
+      <%= link_to 'Cancel', master_task_groups_path, class: "btn btn-secondary " %>
+    <%end%>
+    </div>
+  </div>
+</div>

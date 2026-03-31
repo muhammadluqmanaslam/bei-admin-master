@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  </head>
+  <body>
+    <p>Submitted on: <%=Date.current.strftime('%D')%></p>
+    <p>
+      <strong>Submission Information: <strong>
+    </p>
+    <p>Total projects created:<strong> <%= @count%></strong></p>
+    <%if @not_plan_ids.present?%>
+      <p>Plan not found on id/ids:  <strong> <%= @not_plan_ids%></strong></p>
+    <% end %>
+    <p>Have a great day!</p>
+  </body>
+</html>

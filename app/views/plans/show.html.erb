@@ -1,0 +1,105 @@
+<div class="pl-4 pr-4 " id="show-view">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+          <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=clients_path%>>Clients</a></li>
+          <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=client_path(id: @plan.client.id)%>><%= @plan.client.name%></a></li>
+          <li class="breadcrumb-item active" aria-current="page"><p class="client-font-size pl-4"><%= @plan.legal_plan_name %></p><a href=<%=edit_plan_path(@plan,plans: @plan.id)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>          </a></li>
+        </ol>
+      </nav>
+      </div>
+  </div>
+</div>
+
+<div class="pl-4 pr-4 ">
+  <div class="row ">
+    <div class="col-lg-5">
+      <div class="card card-form__body">
+        <div class="table-responsive">
+          <table class="table mb-0 thead-border-top-0 mt-1  table-hover table-bordered">
+            <tbody>
+              <tr>
+                <td><strong>Plan type</strong></td>
+                <td><%= find_plan_type(@plan.plan_type)%> </td>
+              </tr>
+              <tr>
+                <td><strong>Effective Date Of Service</strong></td>
+                <td> <%=@plan.effective_date_of_service&.strftime('%D')%> </td>
+              </tr>
+              <tr>
+                <td><strong>Plan End</strong></td>
+                <td> <%=@plan.plan_end&.strftime('%D')%> </td>
+              </tr>
+              <tr>
+                <td><strong>Admin Type</strong></td>
+                <td> <%=find_admin_type(@plan.admin_type)%> </td>
+              </tr>
+              <tr>
+                <td><strong>IRS Plan Number</strong></td>
+                <td> <%=@plan.irs_plan_number%> </td>
+              </tr>
+              <tr>
+                <td><strong>Software Plan ID</strong></td>
+                <td> <%=@plan.software_plan_id%> </td>
+              </tr>
+              <tr>
+                <td><strong>Trust ID</strong></td>
+                <td> <%=@plan.trust_id%> </td>
+              </tr>
+              <tr>
+                <td><strong>Investment Provider</strong></td>
+                <td> <%=@plan.investment_provider%> </td>
+              </tr>
+              <tr>
+                <td><strong>Plan Status</strong></td>
+                <td> <%=find_plan_status(@plan.plan_status)%> </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pl-4 pr-4"  >
+    <div class="card card-form__body">
+      <div class= "row">
+        <div class="col-lg-2 pl-4"><h2 class="text-muted">Projects</h2></div>
+        <div class="col-lg-2 offset-lg-8">
+          <%=link_to 'Add New Project',new_project_path(plan: @plan.id), class:"btn btn-primary m-1 float-right mr-2" %>
+        </div>
+      </div>
+      <div class="table-responsive pl-2 pr-2">
+        <table class="table mb-0 thead-border-top-0 mt-1  table-hover">
+          <thead class="table-info">
+            <tr>
+              <th>Project Type</th>
+              <th>Project Name</th>
+              <th>Project Template_name</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th class="actions-alignment-width">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @projects.each do |project| %>
+              <tr>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= project_path(project,plans: @plan.id) %>><%= find_project(project.project_type) %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= project_path(project,plans: @plan.id) %>><%= project.name %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= project_path(project,plans: @plan.id) %>><%= project.project_template&.name %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= project_path(project,plans: @plan.id) %>><%= project.start_date&.strftime('%D') %></td>
+                <td class="redirect_to_show cursor-pointer" data-url=<%= project_path(project,plans: @plan.id) %>><%= project.end_date&.strftime('%D') %></td>
+                <td>
+                  <a href=<%=edit_project_path(project,plan: params[:id])%> ><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+                  <a data-confirm="Are you sure?" rel="nofollow" data-method="delete" href=<%=project_path(project,plan: params[:id])%>><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></a>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

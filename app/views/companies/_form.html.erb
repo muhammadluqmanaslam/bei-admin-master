@@ -1,0 +1,47 @@
+<div class="row mt-3">
+	<div class="col-lg-4 offset-md-4">
+		<label for="company_company_name">Company Name <span class="required"></span></label>
+		<%= f.text_field :company_name ,hide_label: true %>
+	</div>
+</div>
+<div class="row">
+	<div class="offset-md-4 col-lg-4">
+		<label for="company_ein">EIN(9 Characters) <span class="required"></span></label>
+		<%= f.text_field :ein ,hide_label: true %>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-4 offset-md-4">
+		<label class="required"> Fiscal Year End(month/day)  </label>
+		  <%= f.date_select :fiscal_year_end, {discard_year: true, hide_label: true}, class: 'float-left col-lg-6 mb-3'%>
+	</div>
+</div>
+<div class="row">
+	<div class="offset-md-4 col-lg-4">
+		<label for="company_entity_type">Entity Type <span class="required"></span></label>
+		<%= f.select :entity_type,options_for_select(["C Corp","Church","Corporation","Government","Limited Liability Company","Limited Liability Corporation","Limited Partnership","LLC","LLC - Taxed as Corporation "," LLC- Taxed as Partnership","LLC- Taxed as Sole Proprietorship","LLP","Non-Profit Organization","Partnership","Professional Service Partnership","Real Estate Investment Trust","S Corp","Sole Prop","Sub-S","Tax Exempt","Tribal Government","Unknown" ], @company[:entity_type]) ,{ :include_blank => '-- Select One --',hide_label: true }  %>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-4 offset-md-4">
+		<label for="company_naic_code">NAIC Code <a href="https://www.irs.gov/instructions/i5500ez#idm140115741914432" target="_blank" class= "align_naics_code">Click here to search for your NAICS code.</a></label>
+		<%= f.text_field :naic_code, hide_label: true %>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-4 offset-md-4">
+		<%= f.text_field :payroll_provider, {:label => 'Payroll Provider' }%>
+		<div class="invalid-feedback">Please provide a time.</div>
+		<div class="valid-feedback">Looks good!</div>
+	</div>
+</div>
+<div class="row mb-3">
+	<div class="col-lg-4 offset-md-4">
+	<label for="company_payroll_frequency">Payroll frequency <span class="required"></span></label>
+		<%= f.select :payroll_frequency, options_for_select(["BiWeekly", "Monthly","Multiple Schedules","Semimonthly","Unknown","Weekly"],@company[:payroll_frequency]),{ :include_blank => '-- Select One --', hide_label: true}%>
+		<div class="invalid-feedback">Please provide a time.</div>
+		<div class="valid-feedback">Looks good!</div>
+	</div>
+</div>
+<input type=hidden name="task_id" value=<%=params[:task_id]%>>
+<input type=hidden name="data_show" value=<%=params[:data_show]%>>

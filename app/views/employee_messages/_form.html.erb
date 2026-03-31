@@ -1,0 +1,38 @@
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+   	<label for='employee_message_ref_obj'>Ref Obj</label>
+    <%= f.text_field :ref_obj,hide_label: true %>
+  </div>
+</div>
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+   	<label for='employee_message_ref_obj'>Ref ID</label>
+    <%= f.number_field :ref_id , min: 0,hide_label: true%>
+  </div>
+</div>
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :receiver,options_for_select(@receivers.collect { |u| [u.username, u.id]}, @employee_message[:receiver]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+<div class='row'>
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :message %>
+  </div>
+</div>
+
+<div class='actions col-lg-12'>
+  <div class='row ml-4'>
+    <div class='col-lg-5 left-move my-2'></div>
+    <div class='left-move my-2 ml-2'>
+      <%= f.submit value: 'Save' , class: 'btn btn-primary' %>
+    </div>
+    <div class='right-move my-2 ml-2'>
+      <%= link_to 'Cancel' , employee_messages_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+</div>

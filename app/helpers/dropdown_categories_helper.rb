@@ -1,0 +1,3 @@
+module DropdownCategoriesHelper
+
+end

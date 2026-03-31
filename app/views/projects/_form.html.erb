@@ -1,0 +1,91 @@
+<div class="row mt-4" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+  	<label for="plan_id">Plan <span class="required"></span></label>
+      <%= f.select :plan_id,options_for_select(@plans.collect{ |u| [u.legal_plan_name, u.id]}, @project[:plan_id] || params[:id] || params[:plan]) , {hide_label: true, :include_blank => '-- Select One --'}, disabled: params[:plan].present? || params[:id].present?%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type = hidden value =<%=params[:template]%> name="template">
+<input type = hidden value =<%=params[:plan]%> name="plan">
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+      <%= f.select :project_type,options_for_select(@sub_categories.collect { |u| [u.name ,u.id]},@project[:project_type]) , { :include_blank => '-- Select One --'} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="project_template">Project Template <span class="required"></span></label>
+      <%if @project.project_type.present?%>
+        <%= f.select :project_template_id,options_for_select(@project_templates, @project[:project_template_id] || params[:project_template_id] || params[:template]) , { hide_label: true,:include_blank => '-- Select One --'}, disabled:  !((action_name =="new" || action_name == "create") && @project.project_template_id.present?) %>
+      <%elsif @project_edit_disable%>
+        <%= f.select :project_template_id,options_for_select(@project_templates, @project[:project_template_id] || params[:template]) , { hide_label: true,:include_blank => '-- Select One --'}, disabled: true %>
+      <%else%>
+        <%= f.select :project_template_id,options_for_select('-- Select Project Type First --', @project[:project_template_id]) , { hide_label: true,:include_blank => '-- Select Project Type First --'} %>
+      <%end%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_field :name %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.select :status, options_for_select(['Active', 'Closed', 'Cancelled','Complete'], @project[:status] || params[:status]) %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.date_field :start_date %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.date_field :end_date %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move mb-3">
+    <%= f.check_box :ready_for_client %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="actions col-lg-12">
+  <div class="row ml-4">
+    <div class="col-lg-5 left-move"></div>
+    <div class="left-move">
+      <%= f.submit value: "Save", class: "btn btn-primary"%>
+    </div>
+    <div class="ml-2">
+    <% if params[:plan].present?%>
+      <%=link_to 'Cancel',plan_path(params[:plan]),class: "btn btn-secondary" %>
+    <%elsif params[:template].present?%>
+      <%=link_to 'Cancel',project_path(params[:id], plans: @project.plan.id),class: "btn btn-secondary"%>
+    <%else%>
+      <%= link_to 'Cancel', projects_path, class: "btn btn-secondary " %>
+    <%end%>
+    </div>
+  </div>
+</div>

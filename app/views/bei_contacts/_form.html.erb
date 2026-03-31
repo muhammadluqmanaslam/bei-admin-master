@@ -1,0 +1,85 @@
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <label for='bei_contact_client_id'>Client<span class='required'></span></label>
+    <%= f.select :client_id, options_for_select(@clients.collect { |u| [u.name, u.id]}, @bei_contact[:client_id] || params[:contact]), {hide_label: true, include_blank: '-- Select One --'}, disabled:  params[:contact].present? %>
+  </div>
+</div>
+<input type=hidden value=<%=params[:contact]%> name='contact'>
+<input type=hidden value=<%=params[:show_contact]%> name='show_contact'>
+
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :prefix, options_for_select(@contact_prefixes.collect { |u| [u.name, u.id]}, @bei_contact[:prefix]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :first_name %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :middle_initial %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :last_name %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :suffix, options_for_select(@contact_suffixes.collect { |u| [u.name, u.id]}, @bei_contact[:suffix]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :salutation %>
+  </div>
+</div>
+
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.email_field :email%>
+  </div>
+</div>
+
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :profession, options_for_select(@professions.collect { |u| [u.name, u.id]}, @bei_contact[:profession]), { include_blank: '-- Select One --'} %>
+  </div>
+</div>
+
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.check_box :main_contact %>
+  </div>
+</div>
+
+<div class='actions col-lg-12'>
+  <div class='row ml-4'>
+    <div class='col-lg-5 left-move  my-2'></div>
+    <div class='left-move my-2 ml-2'>
+      <%= f.submit value: 'Save', class: 'btn btn-primary','data-disable-with'=> data_show %>
+    </div>
+    <div class='right-move my-2 ml-2'>
+    <%if params[:show_contact].present?%>
+      <%= link_to 'Cancel', bei_contact_path(@bei_contact), class: 'btn btn-secondary' %>
+    <%elsif params[:contact].present?%>
+      <%= link_to 'Cancel', client_path(params[:contact]), class: 'btn btn-secondary' %>
+    <%else%>
+      <%= link_to 'Cancel', bei_contacts_path, class: 'btn btn-secondary' %>
+    <%end%>
+    </div>
+  </div>
+</div>

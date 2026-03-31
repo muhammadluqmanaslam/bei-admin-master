@@ -1,0 +1,58 @@
+<div class="row mt-4" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="sub_category">Picklist Type <span class="required"></span></label>
+      <%= f.select :category_id,options_for_select(@categories.collect{|u|[ u.category_type ,u.id]}, @sub_category[:category_id] || params[:category_name] || params[:picklist_selected]), {hide_label: true, :include_blank => '-- Select One --'}, disabled: true  %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type="hidden" value=<%=params[:category_name]%> name="picklist_selected" >
+<input type="hidden" value=<%=params[:picklist_selected]%> name="picklist_selected" >
+<input type="hidden" value=<%=params[:show_category]%> name="show_category">
+<%if @sub_category.category_id.present?%>
+  <input type="hidden" value=<%=@sub_category.category_id%> name="picklist_selected" >
+<%end%>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_field :name%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :editable %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :active %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="actions col-lg-12">
+  <div class="row ml-4 mt-3">
+    <div class="col-lg-5 left-move"></div>
+    <div class="left-move">
+      <%= f.submit value: "Save", class: "btn btn-primary", data: { disable_with: "Saving Picklist" }%>
+    </div>
+    <div class="ml-2">
+      <%if params[:picklist_selected].present?%>
+        <%= link_to 'Cancel', sub_categories_path(picklist_item: params[:picklist_selected]), class: "btn btn-secondary " %>
+      <%elsif params[:category_name].present?%>
+        <%= link_to 'Cancel', sub_categories_path(picklist_item: params[:category_name]), class: "btn btn-secondary " %>
+      <%elsif params[:show_category]%>
+        <%= link_to 'Cancel', sub_category_path(@sub_category), class: "btn btn-secondary " %>
+      <%else%>
+        <%= link_to 'Cancel', sub_categories_path(picklist_item: @sub_category.category_id), class: "btn btn-secondary " %>
+      <%end%>
+    </div>
+  </div>
+</div>

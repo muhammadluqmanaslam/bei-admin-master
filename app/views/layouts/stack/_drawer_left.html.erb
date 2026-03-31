@@ -1,0 +1,163 @@
+<div id="default-drawer" data-align="start"
+	class="pl-0 <%=cookies[:sidebar_status] == 'collapsed' ? '':'col-3 drawer-width'%>" style="z-index: 1;">
+	<div class="sidebar sidebar-light sidebar-left open bg-light">
+		<div class="btn sidebarCollapse float-right d-none" role="button">
+			<i class="fa fa-angle-double-left"></i>
+		</div>
+		<div class="btn sidebarExpand float-right d-none" role="button">
+			<i class="fa fa-angle-double-right"></i>
+		</div>
+
+		<div id="flex"
+			class=" align-items-center sidebar-p-a border-bottom <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':'d-flex'%>">
+		</div>
+
+		<ul class="sidebar-menu <%=cookies[:sidebar_status] == 'collapsed' ? 'pt-5':''%>">
+			<li class="sidebar-menu-item " id="home">
+				<a class="sidebar-menu-button" href="<%=master_template_path%>" aria-expanded="false">
+					<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons " title="Home"
+						style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">home</i>
+					<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Home</span>
+				</a>
+			</li>
+			<li class="sidebar-menu-item" id="view-client">
+				<a class="sidebar-menu-button active-item" href="<%=clients_path %>">
+					<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+						style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">perm_identity</i>
+					<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">
+						View Clients</span>
+				</a>
+			</li>
+			<li class="sidebar-menu-item" id="">
+				<a class="sidebar-menu-button active-item" href="<%=bei_employees_path%>">
+					<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+						style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">library_add</i>
+					<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">
+						Employees</span>
+				</a>
+			</li>
+			<li class="sidebar-menu-item" id="view-bei-contact">
+				<a class="sidebar-menu-button active-item" href="<%=bei_contacts_path%>">
+					<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+						style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">person_add</i>
+					<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">
+						Contact</span>
+				</a>
+			</li>
+		</ul>
+		<div style="display: none;">
+			<div class="sidebar-heading">UI Components</div>
+			<div class="sidebar-block p-0">
+				<ul class="sidebar-menu" id="acomponents_menu">
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">mouse</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Buttons</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">notifications</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Alerts</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">aspect_ratio</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Modals</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">brush</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Icons</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">text_format</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Forms</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">refresh</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Loaders</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">last_page</i>
+							<span
+								class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Pagination</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">person</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Avatars</span>
+							<span class="badge badge-warning ml-auto">PRO</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">pie_chart_outlined</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Charts</span>
+							<span class="badge badge-warning ml-auto">PRO</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">event_available</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Time
+								&amp;
+								Date</span>
+							<span class="badge badge-warning ml-auto">PRO</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">dns</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Custom
+								Tables</span>
+							<span class="badge badge-warning ml-auto">PRO</span>
+						</a>
+					</li>
+					<li class="sidebar-menu-item active">
+						<a class="sidebar-menu-button">
+							<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+								style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">control_point</i>
+							<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Drag
+								&amp;
+								Drop</span>
+							<span class="badge badge-warning ml-auto">PRO</span>
+						</a>
+					</li>
+					<a class="sidebar-menu-button" href="<%= master_template_path %>">
+						<i class="sidebar-menu-icon sidebar-menu-icon--left material-icons"
+							style="<%=cookies[:sidebar_status] == 'collapsed' ? 'margin:10px':'margin:5px'%>">location_on</i>
+						<span class="sidebar-menu-text <%=cookies[:sidebar_status] == 'collapsed' ? 'd-none':''%>">Vector
+							Maps</span>
+						<span class="badge badge-warning ml-auto">PRO</span>
+					</a>
+					</li>
+				</ul>
+			</div>
+			<div class="sidebar-p-a">
+				<a href="https://www.frontted.com/themes/stack-rails" class="btn btn-primary btn-block" target="_blank">Purchase
+					PRO &dollar;99</a>
+			</div>
+		</div>
+	</div>
+</div>

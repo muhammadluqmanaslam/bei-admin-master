@@ -1,0 +1,2 @@
+class BlastEmail < ApplicationRecord
+end

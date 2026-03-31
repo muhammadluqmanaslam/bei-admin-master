@@ -1,0 +1,14 @@
+<div class="table-responsive border-bottom" data-toggle="lists" data-lists-values='["js-lists-values-employee-name"]'>
+	<table class="table mb-0 thead-border-top-0 mt-1">
+		<thead>
+			<tr class="table-info">
+				<th>Note</th>
+				<th>Date</th>
+				<th>Created By</th>
+			</tr>
+		</thead>
+		<% count = 0 %>
+		<tbody>
+      <%= render partial: 'note', collection: notes %>
+	</table>
+</div>

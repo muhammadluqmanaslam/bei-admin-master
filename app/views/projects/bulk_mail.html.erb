@@ -1,0 +1,102 @@
+<div class="pl-4 pr-4 ">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a class='breadcrumb-text-padding' href=<%=bulk_mail_path%>>Bulk Mail to Clients</a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<%= bootstrap_form_with() do |f| %>
+  <div class="pl-4 pr-4">
+    <div class="card card-">
+      <div id='error_explanation' class='card-form__body d-none'>
+        <h2 class='ml-3'> <span class='error-count'></span> prohibited this bulk mail process:</h2>
+        <ul class='error-messages'>
+        </ul>
+      </div>
+      <div class="row no-gutters card-form__body card-body">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-2 client_boxes">
+          <div class="col-lg-6 left-move"></div>
+          <label class='text-bold'>Select Clients</label>
+          <!--div class="">
+            <%=check_box_tag :select_all %>
+            <%=f.label :select_all, class: 'text-capitalize text-dark m-0'%>
+          </div-->
+          <% @clients.each do |client|%>
+            <div class="">
+              <%=check_box_tag "#{client.id}", client.name, false, {class: 'client_radios', 'data-id': "#{client.id}" , 'data-name': "#{client.name}"} %>
+              <%=f.label :"#{client.name}", class: 'text-dark m-0'%>
+            </div>
+          <% end %>
+        </div>
+        <div class="col-lg-8">
+            <!--div class="row" >
+              <div class="col-lg-4 left-move"></div>
+              <div class="col-lg-4 left-move">
+                <%= f.select :client_id, options_for_select(@clients.collect{ |u| [u.name, u.id]}), {include_blank: false}, {multiple: true} %>
+              </div>
+            </div-->
+            <div class="row" >
+              <div class="col-lg-4 left-move">
+                <%= f.select :plan_year, (Date.today.year-10 .. Date.today.year).to_a.reverse %>
+              </div>
+            </div>
+            <div class="row" >
+              <div class="col-lg-4 left-move">
+                <%= f.text_field :mail_subject %>
+              </div>
+            </div>
+            <div class="row" >
+              <div class="col-lg-4 left-move">
+                <%= f.text_field :mail_info %>
+              </div>
+            </div>
+            <div class="actions col-lg-12">
+              <div class="row mr-1">
+                <button class='submit-bulk-mail btn btn-primary'>
+                  Start Bulk Process
+                </button>
+                <div class="ml-2">
+                  <%= link_to 'Cancel',bulk_mail_path, class: "btn btn-secondary" %>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<%end%>
+
+<!--Projects of years -->
+<div class="h3 text-center d-none clients-message">
+  No Records Found!
+</div>
+<div class="pl-4 pr-4 clients-projects d-none">
+  <div class="card card-form__body">
+    <div class="table-responsive pl-2 pr-2">
+      <table class="table mb-0 thead-border-top-0 mt-1  table-hover" id="clients-projects"  >
+        <thead class="table-info">
+          <tr>
+            <th class="search-bar">Select One</th>
+            <th class="search-bar">Client</th>
+            <th class="search-bar">Plan Name</th>
+            <th class="search-bar">Plan Type</th>
+            <th class="search-bar">Project Name</th>
+            <th class="search-bar">Project Type</th>
+            <th class="search-bar">Start Date</th>
+            <th class="search-bar">End Date</th>
+            <th class="search-bar">Created At</th>
+          </tr>
+        </thead>
+        <tbody class='clients-projects-body'>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

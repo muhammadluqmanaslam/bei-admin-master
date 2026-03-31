@@ -1,0 +1,89 @@
+
+<div class="pl-4 pr-4 " id="show-view">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+          <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=master_tasks_path%>>Master Tasks</a></li>
+          <%if params[:master_task_group_show]%>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=master_task_group_show_path(@project_task.project_task_group)%>><%= @project_task.project_task_group&.name %></a></li>
+          <%else%>
+            <li class="breadcrumb-item" aria-current="page"><a class='breadcrumb-text-padding' href=<%=show_template_task_project_path(@project_task.project_task_group)%>><%= @project_task.project_task_group&.name %></a></li>
+          <%end%>
+          <li class="breadcrumb-item active" aria-current="page"><p class="client-font-size pl-4"><%= @project_task.name %></p>
+          <%if @project_task.project_task_group&.name != "Data Collection" %>
+            <a href=<%=edit_master_task_path(@project_task,master_task: @project_task,master_task_group_show: true)%> ><svg xmlns="http://www.w3.org/2000/svg" class="edit-svg-icon tableicons ml-4" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>            </a>
+          <%end%>
+        </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="pl-4 pr-4">
+  <div class="row ">
+    <div class="col-lg-5">
+      <div class="card card-form__body">
+        <div class="table-responsive">
+          <table class="table mb-0 thead-border-top-0 mt-1  table-hover table-bordered">
+            <tbody>
+              <tr>
+                <td><strong> Task Group</strong> </td>
+                <td> <%= @project_task.project_task_group&.name%> </td>
+              </tr>
+              <tr>
+                <td><strong> Time Code</strong> </td>
+                <td> <%= @project_task.time_code%> </td>
+              </tr>
+              <tr>
+                <td><strong> Status</strong> </td>
+                <td> <%= @project_task.status ? "Active" : "Inactive"%> </td>
+              </tr>
+              <tr>
+                <td><strong> Assigned To</strong> </td>
+                <td> <%= @project_task.assigned_to%> </td>
+              </tr>
+              <tr>
+                <td><strong> Review Step</strong> </td>
+                <td> <%= @project_task.review_step%> </td>
+              </tr>
+              <tr>
+                <td><strong>Days To Complete</strong> </td>
+                <td> <%= @project_task.days_to_complete%> </td>
+              </tr>
+              <tr>
+                <td><strong> Workqueue</strong> </td>
+                <td> <%= SubCategory.find(@project_task.workqueue)&.name if @project_task.workqueue.present?%> </td>
+              </tr>
+              <tr>
+                <td><strong> Confirmation Type</strong> </td>
+                <td> <%= find_confirmation_type(@project_task.confirmation_type)%> </td>
+              </tr>
+              <tr>
+                <td><strong> Completed On</strong></td>
+                <td class='d-flex'>
+                  <%= @project_task.completed_on&.strftime('%D')%>
+                    <i class="fa fa-bolt show-modal ml-auto cursor-pointer"
+                      data-id="<%= @project_task&.id%>" data-value="<%= @project_task&.value %>"
+                      data-confirmation="<%= find_confirmation_type(@project_task&.confirmation_type) %>"
+                      data-description="<%= @project_task&.confirmation_message%>"></i>
+                </td>
+              </tr>
+              <tr>
+                <td><strong> Confirmation Message</strong> </td>
+                <td> <%=@project_task.confirmation_message %> </td>
+              </tr>
+            </tbody>
+          </table>
+          <%= render 'modal'%>
+          <%= render 'notes_modal'%>
+          <%= render 'new_note'%>
+          <%= render 'edit_note'%>
+          <%= render 'messages_modal'%>
+          <%= render 'new_message'%>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

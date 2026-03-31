@@ -1,0 +1,32 @@
+<div class="container-fluid page__heading-container">
+	<div class='page__heading cancel-row'>
+			<nav aria-label='breadcrumb'>
+				<ol class='breadcrumb mb-0'>
+					<li class='breadcrumb-item'><a href=<%=master_template_path%>><svg xmlns='http://www.w3.org/2000/svg' class='home-svg-icon' viewBox='0 0 24 24' fill='#666' width='20px' height='20px'><path d='M0 0h24v24H0z' fill='none'/><path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/></svg></a></li>
+					<li class='breadcrumb-item active' aria-current='page'><a class='breadcrumb-text-padding' href=<%=data_show_task_path(params[:task_id])%>>Data Collection</a></li>
+					<li class='breadcrumb-item text-capitalize active'><p class='client-font-size pl-4'>Edit Address</p></li>
+				</ol>
+			</nav>
+  	</div>
+	<div class="container-fluid page__container">
+		<div class="card card-">
+			<div class="row no-gutters">
+				<div class="col-lg-12 card-form__body card-body">
+					<%= bootstrap_form_for(@address, local: true) do |f| %>
+						<% if @address.errors.any? %>
+							<div id="error_explanation">
+								<h2 class="ml-3"><%= pluralize(@address.errors.count, "error") %> prohibited this user from being saved:</h2>
+								<ul>
+									<% @address.errors.full_messages.each do |message| %>
+									<li><%=message %></li>
+									<% end %>
+								</ul>
+							</div>
+						<% end %>
+					<%=render 'form', f: f %>
+					<% end %>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

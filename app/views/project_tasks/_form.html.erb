@@ -1,0 +1,135 @@
+<div class="row mt-4" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="project_task_task_group_id">Template<span class="required"></span></label>
+      <%= f.select :project_template_id,options_for_select(@templates.collect{ |u| [u.name, u.id]},@project_task[:project_template_id] || params[:template] || params[:id]) , {hide_label: true, :include_blank => '-- Select One --'}%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type=hidden value=<%=params[:master_task_group_show]%> name="master_task_group_show">
+<input type=hidden value=<%=params[:task_group]%> name="task_group">
+<input type=hidden value=<%=params[:template]%> name="template">
+<input type=hidden value=<%=params[:task]%> name="task">
+<input type=hidden value=<%=params[:master_task]%> name="master_task">
+<input type=hidden value=<%=params[:project_show_reference]%> name="project_show_reference">
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="project_task_task_group_id">Task Group<span class="required"></span></label>
+     <%if params[:id].present? || params[:task_group].present? || @project_task.project_task_group_id.present? %>
+        <%= f.select :project_task_group_id,options_for_select(@project_task_groups.collect{ |u| [u.name,u.id]},@project_task[:project_task_group_id] || params[:task_group]) , {hide_label: true, :include_blank => '-- Select One --'}%>
+     <%else%>
+        <%= f.select :project_task_group_id,options_for_select('-- Select Project Template First --', @project_task[:project_task_group_id]) , { hide_label: true,:include_blank => '-- Select Template First --'} %>
+    <%end%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_field :name %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="template_bei_employee_id">Employee</label>
+    <%= f.select :bei_employee_id,options_for_select(@employees,@project_task[:bei_employee_id]),{hide_label: true, :include_blank => '-- Select One --'} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row " >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.select :time_code, options_for_select(@time_code&.collect { |u| [u.name ,u.id]}, @project_task[:time_code]) , { :include_blank => '-- Select One --'} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row " >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.select :assigned_to, options_for_select(@assigned_to&.collect { |u| [u.name ,u.id]}, @project_task[:assigned_to]) , { :include_blank => '-- (Unassigned) --'} %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :review_step%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row mt-3" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.number_field :days_to_complete, min: 1%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.select :confirmation_type, options_for_select(@confirmation_types&.collect { |u| [u.name ,u.id]}, @project_task[:confirmation_type]) , { :include_blank => '-- (Unassigned) --'}%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.text_area :confirmation_message%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.select :workqueue, options_for_select(@workqueue&.collect { |u| [u.name ,u.id]}, @project_task[:workqueue]) , { :include_blank => '-- (Unassigned) --'}%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type=hidden value=<%=params[:task]%> name="task">
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :active%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="actions col-lg-12">
+  <div class="row mb-5 mt-3 ml-5">
+    <div class="col-lg-5 left-move"></div>
+    <div class="left-move">
+      <%= f.submit value: "Save", class: "btn btn-primary"%>
+    </div>
+    <div class="ml-2">
+    <%if params[:task_group].present? && params[:template].present? && params[:master_task_group_show]%>
+      <%= link_to 'Cancel',master_task_group_show_path(params[:task_group]), class: "btn btn-secondary " %>
+    <%elsif params[:task_group].present? && params[:template].present? && !params[:project_show_reference]%>
+      <%= link_to 'Cancel',show_template_task_project_path(params[:task_group]), class: "btn btn-secondary " %>
+    <%elsif params[:task_group].present? && params[:template].present? && params[:project_show_reference]%>
+      <%= link_to 'Cancel',show_template_task_project_path(params[:task_group],project_task_group: params[:task_group]), class: "btn btn-secondary " %>
+    <%elsif params[:master_task].present?%>
+      <%= link_to 'Cancel',master_task_show_path(params[:master_task]), class: "btn btn-secondary " %>
+    <%elsif params[:task].present? && params[:project_show_reference]%>
+      <%= link_to 'Cancel',project_task_path(params[:task],project_task_group: @project_task.project_task_group), class: "btn btn-secondary " %>
+    <%elsif params[:task].present?%>
+      <%= link_to 'Cancel',project_task_path(params[:task],template_present: true), class: "btn btn-secondary " %>
+    <%else%>
+      <%= link_to 'Cancel',master_tasks_path, class: "btn btn-secondary " %>
+    <%end%>
+    </div>
+  </div>
+</div>

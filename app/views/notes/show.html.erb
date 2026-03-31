@@ -1,0 +1,46 @@
+<div class="pl-4 pr-4">
+	<div class='page__heading d-flex align-items-center'>
+    <div class='flex'>
+      <nav aria-label='breadcrumb'>
+        <ol class='breadcrumb mb-0'>
+          <li class='breadcrumb-item'><a href=<%=master_template_path%>><svg xmlns='http://www.w3.org/2000/svg' class='home-svg-icon' viewBox='0 0 24 24' fill='#666' width='20px' height='20px'><path d='M0 0h24v24H0z' fill='none'/><path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/></svg></a></li>
+          <li class='breadcrumb-item active' aria-current='page'><a class='breadcrumb-text-padding' href=<%=data_show_task_path(params[:task_id])%>>Data Collection</a></li>
+          <li class='breadcrumb-item active' aria-current='page'><p class='client-font-size pl-4'><%=  @note.data_collection_step%></p>
+            <a href=<%=edit_note_path(@note, task_id: params[:task_id], data_show: true)%>><svg xmlns='http://www.w3.org/2000/svg' class='edit-svg-icon tableicons ml-4' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+					</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid page__container"  > 
+  <div class= "row ">
+    <div class="col-lg-5">
+      <div class="card card-form__body">
+        <div class = "table-responsive">
+          <table class="table mb-0 thead-border-top-0 mt-1  table-hover table-bordered">
+            <tbody>
+              <tr>
+								<td> Description</td>
+								<td> <%=@note.description%> </td>
+							</tr>
+							<tr>
+								<td> Created By </td>
+								<td> <%=@note.created_by %>
+							</tr>
+							<tr>
+								<td>Created At </td>
+								<td> <%=@note&.created_at.strftime("%m/%d/%y %I:%M %p") %> </td>
+							</tr>
+							<tr>
+								<td> Updated At </td>
+								<td> <%=@note&.updated_at&.strftime("%m/%d/%y %I:%M %p") %>
+							</tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

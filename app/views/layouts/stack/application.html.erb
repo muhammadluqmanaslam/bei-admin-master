@@ -1,0 +1,54 @@
+ <!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+	<head>
+		<title>Benefit Equity, Inc</title>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<%= csrf_meta_tags %>
+
+		<%= stylesheet_link_tag 'application', media: 'all' %>
+		<%= stylesheet_link_tag "project_tasks.css" %>
+		<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.13.5/xlsx.full.min.js"></script>
+		<link href="	https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js">	
+
+		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	</head>
+
+	<body class="<%= @body_class || 'layout-default' %>">
+		<% if !user_signed_in?%>
+			<%= yield %>
+		<% else%>
+			<div class="">
+				<div id="header" class="m-0" data-fixed>
+					<div class="" style="height: 2px;">
+						<%= render 'layouts/stack/navbar_on_small_view'%>
+						<%= render 'layouts/stack/navbar'%>
+						<%= render 'layouts/stack/navbarcheck'%>
+					</div>
+				</div>
+				<div class=" for_collapse for_collapse_small_screen d-flex mt-7">
+					<div class=" col-12">
+						<% unless @flash_action.present? %>
+							<% if !compare_original_path && (flash[:notice].present? || flash[:alert].present?)%>
+								<%= render 'layouts/stack/flashmessage' %>
+								<% flash[:alert] = nil%>
+							<%end%>
+						<% end %>
+						<%= yield %>
+					</div>
+				</div>
+			</div>
+		<%end %>
+
+		<%= content_for :footer %>
+		<%= javascript_include_tag 'core-scripts', 'data-turbolinks-track' => 'reload' %>
+		<%= javascript_include_tag 'application', 'data-turbolinks-track' => 'reload' %>
+		<%= content_for :footer_scripts %>
+
+	</body>
+
+</html>

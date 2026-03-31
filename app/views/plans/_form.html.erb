@@ -1,0 +1,115 @@
+<div class='row mt-4' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+  	<label for='plan_client'>Client <span class='required'></span></label>
+      <%= f.select :client_id, options_for_select(@clients.collect{ |u| [u.name, u.id]}, @plan[:client_id] || params[:client] || params[:id]), {hide_label: true , include_blank: '-- Select One --'}, disabled: params[:id].present? || params[:client].present?%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<input type=hidden value=<%=params[:plans]%> name='plan_id'>
+<input type=hidden value=<%=params[:plan_id]%> name='plan_id'>
+<input type=hidden value=<%=params[:client]%> name='client'>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :legal_plan_name %>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.select :plan_type, options_for_select(@plan_types.collect { |u| [u.name, u.id]}, @plan[:plan_type]), { include_blank: '-- Select One --'} %>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.date_field :effective_date_of_service %>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+  <%= f.date_select :plan_end, {discard_year: true}, class: 'float-left col-lg-6 mb-3'%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+      <%= f.select :admin_type, options_for_select(@admin_types.collect { |u| [u.name, u.id]}, @plan[:admin_type]), { include_blank: '-- Select One --'} %>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.number_field :irs_plan_number, min: 0%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+      <label for='plan_software_plan_id'> Software Plan Id</label>
+      <%= f.number_field :software_plan_id, min: 0, hide_label: true%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <label for='plan_trust_id'> Trust Id</label>
+    <%= f.number_field :trust_id, min: 0, hide_label: true%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+      <label for='plan_investment_provider'>Investment provider</label>
+      <%= f.text_field :investment_provider,hide_label: true%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+      <label for='plan_plan_status'>Plan status</label>
+      <%= f.select :plan_status, options_for_select(@plan_statuses.collect{ |u| [u.name, u.id]}, @plan[:plan_status]), {hide_label: true , include_blank: '-- Select One --'}%>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='actions col-lg-12'>
+  <div class='row'>
+    <div class='col-lg-5 left-move'></div>
+    <div class='left-move'>
+      <%= f.submit value: 'Save', class: 'btn btn-primary'%>
+    </div>
+    <div class='ml-2'>
+     <% if params[:client].present?%>
+      <%=link_to 'Cancel',client_path(params[:client]), class: 'btn btn-secondary' %>
+    <%elsif params[:plans].present?%>
+      <%= link_to 'Cancel', plan_path(params[:plans]), class: 'btn btn-secondary' %>
+     <%elsif params[:plan_id].present?%>
+      <%= link_to 'Cancel', plan_path(params[:plan_id]), class: 'btn btn-secondary' %>
+    <%else%>
+      <%= link_to 'Cancel', plans_path, class: 'btn btn-secondary' %>
+    <%end%>
+    </div>
+  </div>
+</div>

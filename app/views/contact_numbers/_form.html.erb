@@ -1,0 +1,38 @@
+<div class="form-row mt-2">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.number_field :number, class: 'numberfield' %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <label for="business_contact_number">Contact Type</label>
+    <%= f.select :contact_type,options_for_select([ "Main", "Cell" , "Direct", "Fax" , "Home" , "Main" , "Phone Number" , "Phone Number 2" , "Toll Free" ], @contact_number[:contact_type]) ,{ :include_blank => '-- Select One --',hide_label: true }%>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+    <%= f.check_box :active  %>
+    <div class="invalid-feedback">Please provide a time.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<input type=hidden name="task_id" value=<%=params[:task_id]%>>
+<input type=hidden name="show_data" value=<%=params[:show_data]%>>
+<div class="actions col-lg-12 mb-3">
+  <div class="row">
+    <div class="col-lg-5 left-move"></div>
+    <div class="left-move">
+      <%= f.submit value: "Submit", class: "btn btn-primary"%>
+    </div>
+    <div class="ml-2">
+      <%= link_to 'Cancel', params[:show_data].present? ? contact_number_path(@contact_number, task_id: params[:task_id]) : data_show_task_path(params[:task_id]), class: "btn btn-secondary " %>
+    </div>
+  </div>
+</div>

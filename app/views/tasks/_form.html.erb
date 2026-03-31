@@ -1,0 +1,26 @@
+<div class='row mt-4' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.text_field :task_name %>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<div class='row mb-2' >
+  <div class='col-lg-4 left-move'></div>
+  <div class='col-lg-4 left-move'>
+    <%= f.check_box :is_submitted %>
+    <div class='invalid-feedback'>Please provide a time.</div>
+    <div class='valid-feedback'>Looks good!</div>
+  </div>
+</div>
+<input type=hidden value=<%=params[:client_id]%> name='client_id'>
+<div class='actions col-lg-12'>
+  <div class='row ml-4'>
+    <div class='col-lg-5 left-move'></div>
+    <div class='left-move'>
+      <%= f.submit value: 'Save', class: 'btn btn-primary'%>
+      <%= link_to 'Cancel', params[:client_id].present? ?  client_path(params[:client_id]) : clients_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+</div>

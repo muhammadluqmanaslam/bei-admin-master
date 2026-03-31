@@ -1,0 +1,405 @@
+<div class="container-fluid page__heading-container">
+
+  <div class='card card-form__body mt-4'>
+	  <div class="row no-gutters">
+			<div class="col-lg-7">
+        <div class='d-flex ml-2'><h5 class='text-muted pt-2'>Step 1 : Generals</h5><%=link_to 'Add new Address', new_address_path(task_id: @task.id), class:"align-buttons-width btn btn-primary ml-auto mr-2 mb-1" %></div>
+					<div class="table-responsive pl-2 pr-2">
+            <table class="table mb-0 thead-border-top-0 mt-1 table-hover ">
+              <thead class="table-info">
+                <tr>
+                  <th>Address Type</th>
+                  <th colspan="3">Address</th>
+									<th>Active</th>
+                  <th colspan="1">Actions </th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @address_mappings.each do |address_mapping| %>
+                  <tr>
+                    <td class="redirect_to_show cursor-pointer" data-url=<%=address_path(address_mapping, task_id: @task.id) %> ><%=address_mapping.address_type&.address_type%></td>
+                    <td class="redirect_to_show cursor-pointer" data-url=<%=address_path(address_mapping, task_id: @task.id) %> colspan="3"><%= find_address(address_mapping.address_id)%></td>
+										<td class="redirect_to_show cursor-pointer" data-url=<%=address_path(address_mapping, task_id: @task.id) %>><%=address_mapping.address&.active ? "True" : "False"%></td>
+                    <td>
+                      <a href=<%=edit_address_path(id: address_mapping.address_id,address_mapping: address_mapping.id, task_id: @task.id)%>><img src="<%= image_url('stack/material_icons/edit.svg') %>"></a>
+                      <a data-confirm="Are you sure?" rel="nofollow" data-method="delete"
+                        href=<%=address_path(address_mapping.address_id,address_mapping: address_mapping, task_id: @task.id)%>><img src="<%= image_url('stack/material_icons/delete.svg')%>"></a>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+  					</table>
+					</div>
+			  </div>
+
+			<div class="col-lg-5 pl-4 pr-2">
+        <div><%=link_to 'Add new Contact', new_contact_number_path(task_id: @task.id), class:"align-buttons-width btn btn-primary float-right mr-2" %></div>
+          <div class="table-responsive pl-2 pr-2 mt-1">
+            <table class="table mb-0 thead-border-top-0 mt-1 table-hover">
+              <thead class="table-info">
+                <tr>
+                  <th>Type</th>
+                  <th colspan="2">Contact Number</th>
+                  <th colspan>Active</th>
+                  <th colspan="1">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <%@contact_numbers.each do |number| %>
+                  <tr>
+                    <td class="redirect_to_show cursor-pointer" data-url=<%= contact_number_path(number, task_id: @task.id) %>> <%= number.contact_type %></td>
+                    <td class="redirect_to_show cursor-pointer" data-url=<%= contact_number_path(number, task_id: @task.id) %> colspan="2"> <%= number.number %></td>
+                    <td class="redirect_to_show cursor-pointer" data-url=<%= contact_number_path(number, task_id: @task.id) %>> <%= number.active ? "True" : "False"%></td>
+                    <td>
+                      <a href=<%=edit_contact_number_path(number, task_id: @task.id)%>><img src="<%= image_url('stack/material_icons/edit.svg')%>"></a>
+                      <a data-confirm="Are you sure?" rel="nofollow" data-method="delete"
+                        href=<%=contact_number_path(number, task_id: @task.id)%>><img src="<%= image_url('stack/material_icons/delete.svg')%>"></a>
+                    </td>
+                  </tr>
+                <%end%>
+              </tbody>
+            </table>
+          </div>
+				</div>
+		</div>
+	</div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-2 pl-4'><h5 class='text-muted pt-2'> Step 2 : Company</h5></div>
+      <div class='col-lg-10 pl-3'><%=link_to 'Add new Company', new_company_path(task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1 table-hover'>
+        <thead class='table-info'>
+          <tr>
+            <th>Company Name</th>
+            <th>EIN</th>
+            <th>Fiscal Year End</th>
+            <th>Entity Type</th>
+            <th>NAIC Code</th>
+            <th>Payroll Provider</th>
+            <th>Payroll Frequency</th>
+            <th class="actions-alignment-width">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @companies.each do |company| %>
+            <tr>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.company_name %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.ein %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.fiscal_year_end&.strftime("%m/%d/%y") if company.fiscal_year_end.present?%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.entity_type%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.naic_code %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.payroll_provider %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%=company_path(company, task_id: @task.id)%>><%= company.payroll_frequency %></td>
+              <td>
+                <a href=<%=edit_company_path(company, task_id: @task.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=company_path(company, task_id: @task.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-2'>Step 3 : Principal</h5></div>
+      <div class='col-lg-8 pl-4'><%=link_to 'Add new Principal', new_principal_path(task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr>
+            <th>Name</th>
+            <th>Title</th>
+            <th>Officer</th>
+            <th>Ownership</th>
+            <th>Active</th>
+            <th class="actions-alignment-width">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @principals.each do |principal| %>
+            <tr>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= principal_path(principal, task_id: @task.id) %>><%= principal.name %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= principal_path(principal, task_id: @task.id) %>><%= principal.title %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= principal_path(principal, task_id: @task.id) %>><%= principal.officer %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= principal_path(principal, task_id: @task.id) %>><%= principal.ownership%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= principal_path(principal, task_id: @task.id) %>><%= principal.active ? "True" : "False" %></td>
+              <td>
+                <a href=<%=edit_principal_path(principal, task_id: @task.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=principal_path(principal, task_id: @task.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class='row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-2'>Step 4 : Family</h5></div>
+      <div class='col-lg-8 pl-4'><%=link_to 'Add new Family', new_family_path(@task.id, task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr>
+            <th>Name</th>
+            <th>Relationship</th>
+            <th>Related To</th>
+            <th>Active</th>
+            <th class="actions-alignment-width">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @families.each do |family| %>
+            <tr>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= family_path(family, task_id: @task.id) %>><%= family.name %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= family_path(family, task_id: @task.id) %>><%= family.relationship %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= family_path(family, task_id: @task.id) %>><%= Principal.find_by(id: family&.related_to)&.name %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= family_path(family, task_id: @task.id) %>><%= family.active ? "True" : "False" %></td>
+              <td>
+                <a href=<%=edit_family_path(family, task_id: @task.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=family_path(family, task_id: @task.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-2'>Step 5 : Business</h5></div>
+      <div class='col-lg-8 pl-4'><%=link_to 'Add new Business', new_business_path(@task.id, task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>Name</th>
+            <th>EIN</th>
+            <th>Date Purchased Or Sold</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Does Company Have Employees.</th>
+            <th>Qualified Plan Sponsored</th>
+            <th>Entity Type</th>
+            <th>Active</th>
+            <th class="actions-alignment-width">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @businesses.each do |business| %>
+            <tr class="table-head-width-set">
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.name  %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.ein  %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business&.date_purchased_or_sold&.strftime("%m/%d/%y") %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.address %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.phone  %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.does_company_have_employees %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.qualified_plan_sponsored %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.entity_type %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= business_path(business, task_id: @task.id) %>><%= business.active ? "True" : "False"%></td>
+              <td>
+                <a href=<%=edit_business_path(business, task_id: @task.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=business_path(business, task_id: @task.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class= 'row'>
+      <div class='col-lg-2 pl-4'><h5 class='text-muted pt-2'>Step 6 : Contact</h5></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr>
+            <th>Name</th>
+            <th>Company Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @contacts.each do |contact| %>
+            <tr>
+              <td><%= User.find_by(id: contact.user_id)&.username %></td>
+              <td><%= contact.company_name %></td>
+              <td><%= contact.email %></td>
+              <td><%= Role.find_by(id: contact.role_id)&.name%></td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class='row'>
+      <div class='col-lg-2 pl-4'><h5 class='text-muted pt-2'>Step 7 : Plans</h5></div>
+      <div class='col-lg-10 pl-4'>
+        <%if @plans.present?%>
+          <%=link_to 'Edit Plan', edit_client_plan_path(@task.id, task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %>
+        <%else%>
+          <%=link_to 'Add Plan', client_questions_new_path(task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %>
+        <%end%>
+      </div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info text-center'>
+          <tr class="table-head-width-set">
+            <th>Question No.</th>
+            <th>Question</th>
+            <th>Answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @plans.each_with_index do |plan,index| %>
+            <tr>
+              <td><%= index+1 %></td>
+              <td><%= find_plan_questions(index) %></td>
+              <td><%= plan.answer %></td>
+            <tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class='row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-2'>Step 8 : Form 5500</h5></div>
+      <div class='col-lg-8 pl-4'>
+        <%if @fifty_five_hundreds.present?%>
+          <%=link_to 'Edit 5500', edit_fifty_five_hundred_path(@task.id, task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %>
+        <%else%>
+          <%=link_to 'Add 5500', fifty_five_hundred_new_path(task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right mr-2" %>
+        <%end%>
+      </div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info text-center'>
+          <tr class="table-head-width-set">
+            <th>Question No.</th>
+            <th>Question</th>
+            <th>Answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @fifty_five_hundreds.each_with_index do |plan,index| %>
+            <tr>
+              <td><%= index+1 %></td>
+              <td><%= find_form_5500_questions(index) %></td>
+              <td><%= plan.answer %></td>
+            <tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class='row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-2'>Step 9 : Employees</h5></div>
+      <div class='col-lg-8 pl-4'><%=link_to 'Add new Employee', new_employee_path(task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right" %></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table-responsive table mb-0 thead-border-top-0 mt-1  table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>SSN</th>
+            <th>Gender</th>
+            <th>Date Of Birth</th>
+            <th>Original Date Of Hire</th>
+            <th>Date Of Termination</th>
+            <th>Date Of Retire</th>
+            <th>Compensation</th>
+            <th>Hours</th>
+            <th>Pre Tax Salary Deferals</th>
+            <th>Roth Salary Deferal</th>
+            <th>Employee Match</th>
+            <th>Company Division</th>
+            <th>Union Employee</th>
+            <th>Active</th>
+            <th class="employee-alignment-width">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @employees.each do |employee| %>
+            <tr class="table-head-width-set">
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.first_name%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.last_name%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.ssn%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.gender%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee&.date_of_birth&.strftime("%m/%d/%y")%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee&.original_date_of_hire&.strftime("%m/%d/%y")%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee&.date_of_termination&.strftime("%m/%d/%y")%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee&.date_of_retire&.strftime("%m/%d/%y")%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.compensation%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.hours%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.pre_tax_salary_deferal%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.roth_salary_deferal%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.employee_match%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.company_division%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.union_employee ? "True" : "False"%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= employee_path(employee, task_id: @task.id) %>><%= employee.active ? "True" : "False"%></td>
+              <td class="td-margin-left-right">
+                <a href=<%=edit_employee_path(employee, task_id: @task.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=employee_path(employee, task_id: @task.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class='card card-form__body'>
+    <div class='row'>
+      <div class='col-lg-4 pl-4'><h5 class='text-muted pt-3'>Notes</h5></div>
+      <div class='col-lg-8 pl-4'><%=link_to 'Add new Note', new_note_path(task_id: @task.id), class:"align-buttons-width btn btn-primary m-1 ml-5 float-right" %></div>
+    </div>
+    <div class='table-responsive pl-2 pr-2'>
+      <table class='table mb-0 thead-border-top-0 mt-1 table-hover'>
+        <thead class='table-info'>
+          <tr class="table-head-width-set">
+            <th>Created By</th>
+            <th>Data Collection Step</th>
+            <th>Description</th>
+            <th class="actions-alignment-width">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @notes.each do |note| %>
+            <tr>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= note_path(note, task_id: @task.id) %>><%= note.created_by %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= note_path(note, task_id: @task.id) %>><%= note.data_collection_step %></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= note_path(note, task_id: @task.id) %>><%= note.description %></td>
+              <td>
+                <a href=<%=edit_note_path(note, task_id: @task.id)%> ><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg></a>
+                <a data-confirm='Are you sure?' rel='nofollow' data-method='delete' href=<%=note_path(note, task_id: @task.id)%>><svg xmlns='http://www.w3.org/2000/svg' class='tableicons' viewBox='0 0 24 24' fill='#408c84' width='24px' height='24px'><path d='M0 0h24v24H0z' fill='none'/><path d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/></svg></a>
+              </td>
+            <tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,50 @@
+<div class="pl-4 pr-4 ">
+  <div class="page__heading d-flex align-items-center">
+    <div class="flex">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href=<%=master_template_path%>><svg xmlns="http://www.w3.org/2000/svg" class="home-svg-icon" viewBox="0 0 24 24" fill="#666" width="20px" height="20px"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href=<%=users_path%>>Users</a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="container-fluid page__container">
+  <div class="card card-form__body">
+    <div class= "row ">
+      <div class = "col-lg-2 offset-lg-10 ">
+        <%=link_to 'Add New User',new_user_path, class:"btn btn-primary float-right m-1 mr-2" %>
+      </div>
+    </div>
+    <div class = "table-responsive pl-2 pr-2">
+      <table class="table mb-0 thead-border-top-0 mt-1 " id = "dataTable">
+        <thead class="table-info sorting-style">
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th scope="col">Role</th>
+            <th class="actions-alignment-width">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= user_path(user) %>><%=user.username%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= user_path(user) %>><%=user.email%></td>
+              <td class="redirect_to_show cursor-pointer" data-url=<%= user_path(user) %>><%=user.role.name if user.role.present?%></td>
+              <td>
+                <a href=<%=edit_user_path(user)%> ><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+                <a data-confirm="Are you sure?" rel="nofollow" data-method="delete" href=<%=user_path(user)%>><svg xmlns="http://www.w3.org/2000/svg" class="tableicons" viewBox="0 0 24 24" fill="#408c84" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></a>
+              </td>
+            </tr>
+          <%end%>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pagination card-body float-right <%= @users.present? && @users.size < 11 ? 'd-none':''%>" >
+    <%= will_paginate @users %>
+  </div>
+</div>

@@ -1,0 +1,136 @@
+@import 'sidebar-style-guide/sass/style';
+
+.sidebar {
+  width: 250px;
+  height: calc(100vh - 2em);
+  text-align: initial;
+  position: fixed;
+  background-color: #F8F9FA !important;
+
+  &:not([data-simplebar]) {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .simplebar-content {
+    height: 100%;
+    overflow-x: hidden !important;
+  }
+}
+
+[data-simplebar-force-enabled="true"] .simplebar-content::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-heading {
+  margin-bottom: $sidebar-spacing-y/2;
+}
+
+.sidebar-menu+.sidebar-heading {
+  margin-top: 1.625rem;
+}
+
+.sidebar-heading+.sidebar-heading {
+  margin-top: 2.25rem;
+}
+
+.sidebar-heading:first-child {
+  margin-top: 1.25rem;
+}
+
+.sidebar-menu-item.active {
+  &:not(.open) {
+    border-right: 2px solid $primary;
+  }
+}
+
+.sidebar-submenu>.sidebar-menu-item:last-child {
+  margin-bottom: 1rem;
+}
+
+.sidebar-submenu .sidebar-menu-text {
+  padding-left: 1rem;
+  margin-left: .75rem;
+}
+
+.sidebar .progress {
+  height: 7px;
+}
+
+.sidebar-light .sidebar-submenu {
+  .sidebar-menu-text {
+    border-left: 1px dotted rgba(164, 175, 186, 0.5);
+  }
+}
+
+.sidebar-dark .sidebar-submenu {
+  .sidebar-menu-text {
+    border-left: 1px dotted rgba($dark-gray, .24);
+  }
+}
+
+.sidebar-menu-toggle-icon {
+  font-weight: normal;
+}
+
+.drawer-width {
+  max-width: 20% !important;
+}
+
+.application-width {
+  max-width: 80% !important;
+}
+
+#default-drawer {
+  background-color: white !important;
+  position: fixed;
+  top: 40px;
+  right: 250px;
+}
+
+@media(max-width: 890px) {
+  .topbar {
+    display: none;
+  }
+
+  .navbar-toggler-icon {
+    display: inline-block !important;
+  }
+
+  .for_collapse_small_screen {
+    margin-top: 37px !important;
+  }
+
+  .search-bar-button {
+    top: 72px !important;
+  }
+}
+
+@media(min-width: 890px) {
+  #default-drawer {
+    display: none;
+  }
+}
+
+.navbar-toggler-icon {
+  display: none;
+  margin-bottom: 5px;
+}
+
+.sidebar-menu-button {
+  justify-content: left;
+  padding-top: .2rem;
+  padding-bottom: .2rem;
+  padding-left: 0.625rem;
+}
+
+.sidebar-menu-icon {
+  margin: 0;
+}
+
+.drawer_left_active {
+  background-color: #e6fff7;
+}
+ .span-set{
+   margin-bottom: 3px;
+ }

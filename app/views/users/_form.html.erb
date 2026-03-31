@@ -1,0 +1,70 @@
+<%if !@resource.category_type.present?%>
+  <div class="row" >
+    <div class="col-lg-4 left-move"></div>
+    <div class="col-lg-4 left-move">
+    <%= f.select :category_type,options_for_select(["Client","Employee"],@resource.category_type),{ :include_blank => '-- Select One --'}  %>
+      <div class="invalid-feedback">Please provide a email.</div>
+      <div class="valid-feedback">Looks good!</div>
+    </div>
+  </div>
+  <div class="row" >
+    <div class="col-lg-4 left-move"></div>
+    <div class="col-lg-4 left-move">
+      <label for="user_id">User Type <span class="required"></span></label>
+      <%if params[:id].present? || @resource.category_type.present?%>
+        <%if @resource.category_type == "Employee" %>
+          <%= f.select :user_type,options_for_select(@users.collect{|u| [u.username,u.id]},@resource.user_type) , { hide_label: true,:include_blank => '-- Select One --'} %> 
+        <%else%>
+          <%= f.select :user_type,options_for_select(@users.collect{|u| [u.name,u.id]},@resource.user_type) , { hide_label: true,:include_blank => '-- Select One --'} %>
+        <%end%>
+        <%#= f.select :user,options_for_select('-- Select Category Type First --'),{hide_label: true,:include_blank => '-- Select Category Type First --'} %>
+      <%else%>
+        <%= f.select :user_type,options_for_select('-- Select Category Type First --'),{hide_label: true,:include_blank => '-- Select Category Type First --'} %>
+      <%end%>
+      <div class="invalid-feedback">Please select a role .</div>
+      <div class="valid-feedback">Looks good!</div>
+    </div>
+  </div>
+<%end%>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+  	<label for="user_role">Role Type <span class="required"></span></label>
+    <%= f.select :role_id,options_for_select(@roles.collect{ |u| [u.name, u.id]},@user[:role_id]), { :include_blank => '-- Select One --',hide_label: true} %>
+    <div class="invalid-feedback">Please select a role .</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+  <% if action_name == 'edit' %>
+    <%= f.password_field :password, hint: 'To keep the current password leave the password fields blank.' %>
+  <% else %>
+    <%= f.password_field :password %>
+  <% end %>
+    <div class="invalid-feedback">Please provide a correct password.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+<div class="row" >
+  <div class="col-lg-4 left-move"></div>
+  <div class="col-lg-4 left-move">
+  <%= f.password_field :password_confirmation %>
+    <div class="invalid-feedback">Please provide a same password.</div>
+    <div class="valid-feedback">Looks good!</div>
+  </div>
+</div>
+
+<div class="actions col-lg-12">
+  <div class="row ml-4">
+    <div class="col-lg-5 left-move  my-2"></div>
+    <div class="left-move my-2 ml-2">
+      <%= f.submit value: "Save", class: "btn btn-primary"%>
+    </div>
+    <div class="right-move my-2 ml-2">
+      <%= link_to 'Cancel', users_path, class: "btn btn-secondary " %>
+    </div>
+  </div>
+</div>
